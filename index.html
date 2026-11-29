@@ -2076,10 +2076,16 @@
             transition: background-color 160ms ease, color 160ms ease;
         }
 
-        #sec-alimentazione .meal-day-tab[aria-selected="true"] {
+        #sec-alimentazione .meal-day-tab[aria-selected="true"]:not([data-is-today="true"]) {
             border-color: #4D5D53;
             background: #4D5D53;
             color: #fff !important;
+        }
+
+        #sec-alimentazione .meal-day-tab[data-is-today="true"] {
+            border-color: #d7c46c;
+            background: #f2e3a0;
+            color: #3D2B1F !important;
         }
 
         #sec-gym .workout-quadrant {

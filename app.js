@@ -1076,13 +1076,14 @@ function initMealPlanner() {
         });
     });
     renderMealDayTabs();
-    selectMealPlanDay(0);
+    selectMealPlanDay((new Date().getDay() + 6) % mealPlanDays.length);
 }
 
 function renderMealDayTabs() {
     const tabs = document.getElementById('meal-plan-day-tabs');
     if (!tabs || tabs.childElementCount) return;
     const panels = document.querySelectorAll('#sec-alimentazione .meal-day-panel');
+    const todayIndex = (new Date().getDay() + 6) % mealPlanDays.length;
     mealPlanDays.forEach((day, index) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -1091,6 +1092,7 @@ function renderMealDayTabs() {
         button.setAttribute('role', 'tab');
         button.setAttribute('aria-label', day);
         button.setAttribute('aria-controls', `meal-plan-day-panel-${index}`);
+        button.setAttribute('data-is-today', String(index === todayIndex));
         button.addEventListener('click', () => selectMealPlanDay(index));
         tabs.append(button);
 
