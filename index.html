@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>LifeHub 🌲🌙 - Marina</title>
+    <title>LifeHub ❄️🎄 - Marina</title>
     
     <!-- Configurazione PWA -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="LifeHub 🌲">
+    <meta name="apple-mobile-web-app-title" content="LifeHub 🎄">
     <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,8 +34,8 @@
             --autumn-rose: #e9b898;
             --autumn-peach: #f5d6a5;
             --autumn-copper: #d68c5f;
-            --autumn-moss: #a8b97b;
-            --autumn-olive: #758b5f;
+            --autumn-moss: var(--theme-accent-soft);
+            --autumn-olive: #66686d;
             --autumn-cream: #f8f0e7;
             --autumn-muted: #c9b49b;
             --autumn-line: rgba(233, 184, 152, 0.2);
@@ -68,7 +68,8 @@
             left: 0;
             right: 0;
             bottom: calc(-1 * var(--sab));
-            background-image: linear-gradient(135deg, rgba(34, 25, 21, 0.40), rgba(81, 52, 36, 0.20)), url('wyxina-background-8653526.jpg');
+            background-color: #6f7073;
+            background-image: none;
             background-size: cover;
             background-position: center;
             z-index: 0;
@@ -158,7 +159,7 @@
             content: "";
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(213, 221, 214, 0.55));
+            background: linear-gradient(90deg, transparent, rgba(205, 205, 207, 0.55));
         }
 
         .home-space-title-row::after {
@@ -188,7 +189,7 @@
         }
 
         .home-tasks-card::before {
-            background: linear-gradient(90deg, transparent, rgba(168, 185, 123, 0.72), transparent);
+            background: linear-gradient(90deg, transparent, rgba(var(--theme-accent-rgb), 0.72), transparent);
         }
 
         .home-tool-icon {
@@ -204,13 +205,13 @@
         }
 
         #home-task-progress {
-            background: linear-gradient(90deg, #84956a, #b5c99a);
-            box-shadow: 0 0 10px rgba(168, 185, 123, 0.28);
+            background: linear-gradient(90deg, #77797e, var(--theme-accent-soft));
+            box-shadow: 0 0 10px rgba(var(--theme-accent-rgb), 0.28);
         }
 
         #home-task-list .cozy-row {
             background: linear-gradient(120deg, rgba(38, 37, 29, 0.68), rgba(28, 24, 23, 0.74));
-            border-color: rgba(168, 185, 123, 0.16);
+            border-color: rgba(var(--theme-accent-rgb), 0.16);
             transition: border-color 180ms ease, background 180ms ease;
         }
 
@@ -663,7 +664,7 @@
         body {
             background:
                 radial-gradient(ellipse at 12% 0%, rgba(214, 140, 95, 0.2), transparent 38%),
-                radial-gradient(ellipse at 100% 35%, rgba(117, 139, 95, 0.09), transparent 38%),
+                radial-gradient(ellipse at 100% 35%, rgba(var(--theme-accent-rgb), 0.09), transparent 38%),
                 linear-gradient(180deg, #211814 0%, #171210 100%);
             line-height: 1.5;
         }
@@ -746,7 +747,7 @@
             --autumn-rose: #edb89a;
             --autumn-peach: #f3d6ae;
             --autumn-copper: #d8875a;
-            --autumn-moss: #b2c58c;
+            --autumn-moss: var(--theme-accent-soft);
             --autumn-cream: #fff5e9;
             --autumn-muted: #d2bda9;
             --autumn-line: rgba(238, 187, 154, 0.2);
@@ -755,7 +756,7 @@
         body {
             background:
                 radial-gradient(ellipse at 8% 0%, rgba(211, 123, 76, 0.2), transparent 34rem),
-                radial-gradient(ellipse at 100% 55%, rgba(117, 139, 95, 0.1), transparent 32rem),
+                radial-gradient(ellipse at 100% 55%, rgba(var(--theme-accent-rgb), 0.1), transparent 32rem),
                 linear-gradient(155deg, #211713 0%, #17110f 56%, #211713 100%);
             color: #fff5e9;
         }
@@ -772,6 +773,30 @@
             width: min(100%, 56rem);
             margin-left: auto;
             margin-right: auto;
+        }
+
+        #sec-altro > .cozy-card {
+            width: min(96%, 42rem);
+            margin-inline: auto;
+        }
+
+        #sec-altro {
+            min-height: calc(100dvh - 98px - var(--sab) - 1rem);
+        }
+
+        #sec-altro.active-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #sec-altro > .cozy-card:first-child {
+            width: min(90%, 36rem);
+            margin-top: 3rem;
+            background-color: rgba(226, 226, 227, 0.3) !important;
+        }
+
+        #sec-altro > .cozy-card:last-child {
+            margin-top: auto;
         }
 
         body.non-home-dashboard-active {
@@ -1013,13 +1038,13 @@
         :root {
             --autumn-bg: #E3DAC9;
             --autumn-bg-2: #3D2B1F;
-            --autumn-panel: #E1E5E0;
+            --autumn-panel: #E2E2E3;
             --autumn-panel-soft: #F5F5F5;
             --autumn-rose: #635147;
             --autumn-peach: #C6AC8F;
             --autumn-copper: #635147;
-            --autumn-moss: #355E3B;
-            --autumn-olive: #004225;
+            --autumn-moss: var(--theme-accent);
+            --autumn-olive: var(--theme-accent);
             --autumn-cream: #3D2B1F;
             --autumn-muted: #696969;
             --autumn-line: rgba(61, 43, 31, 0.2);
@@ -1036,20 +1061,24 @@
             color: #3D2B1F;
         }
 
-        body *:not(#home-bg):not(#home-background-settings):not(#home-background-select) {
+        body *:not(#home-bg):not(#home-background-settings):not(#home-background-select):not(#home-background-position-preview):not(#home-background-position-preview-image):not(.bg-blur-overlay) {
             background-image: none !important;
         }
 
         #home-bg {
+            background-color: #6f7073 !important;
             background-image: none !important;
         }
 
         #home-bg::before {
             position: absolute;
             inset: 0;
-            background-image: var(--home-background-image, url('wyxina-background-8653526.jpg'));
-            background-position: var(--home-background-position-x, 50%) var(--home-background-position-y, 50%);
-            background-size: cover;
+            background-color: #6f7073;
+            background-image: var(--home-background-image, none);
+            background-position: center;
+            background-size: contain;
+            transform: translate(var(--home-background-pan-x, 0px), var(--home-background-pan-y, 0px)) scale(var(--home-background-zoom, 1));
+            transform-origin: center;
             content: "";
             filter: brightness(var(--home-background-brightness, 1));
             z-index: 0;
@@ -1085,7 +1114,10 @@
             top: calc(100% + 0.5rem);
             right: 0;
             z-index: 30;
-            width: min(15rem, calc(100vw - 3rem));
+            width: min(19rem, calc(100vw - 2rem));
+            max-height: min(75vh, 38rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
             border: 1px solid var(--background-settings-line);
             border-radius: 0.9rem;
             background-color: #1b1a19 !important;
@@ -1093,6 +1125,24 @@
             padding: 0.75rem;
             color: var(--background-settings-text);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        #home-background-settings.is-preview-expanded {
+            width: min(24rem, calc(100vw - 2rem));
+            max-height: min(90vh, 48rem);
+        }
+
+        #home-background-settings.is-preview-expanded [data-hide-in-preview-expanded] {
+            display: none !important;
+        }
+
+        #home-background-settings.is-preview-expanded #home-background-position-settings {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 0;
+            border: 0;
+            padding-top: 0;
         }
 
         #app-content #sec-home #home-background-settings :where(*) {
@@ -1124,8 +1174,89 @@
             color-scheme: dark;
         }
 
+        #home-background-preview-frame {
+            position: relative;
+            width: 7rem;
+            aspect-ratio: 9 / 19.5;
+            overflow: hidden;
+            box-sizing: border-box;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            border-radius: 1.35rem;
+            background: #111;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        #home-background-preview-frame::before {
+            position: absolute;
+            z-index: 2;
+            top: 5px;
+            left: 50%;
+            width: 30%;
+            height: 7px;
+            border-radius: 999px;
+            background: #111;
+            content: "";
+            pointer-events: none;
+            transform: translateX(-50%);
+        }
+
+        #home-background-position-preview {
+            position: absolute;
+            inset: 3px;
+            overflow: hidden;
+            border-radius: 1.15rem;
+            background-color: #6f7073;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        #home-background-position-preview-image {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background-color: #6f7073;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            pointer-events: none;
+            transform: translate(var(--home-background-pan-x, 0px), var(--home-background-pan-y, 0px)) scale(var(--home-background-zoom, 1));
+            transform-origin: center;
+        }
+
+        #home-background-position-preview.is-dragging {
+            cursor: grabbing;
+        }
+
+        #app-content #sec-home #home-background-settings input[type="color"] {
+            width: 2.5rem;
+            height: 2rem;
+            padding: 0.15rem;
+            border: 1px solid var(--background-settings-line) !important;
+            border-radius: 0.45rem;
+            background: transparent !important;
+            cursor: pointer;
+        }
+
         #app-content #sec-home #home-background-settings button {
             color: var(--background-settings-text) !important;
+        }
+
+        #home-accent-presets button[aria-pressed="true"] {
+            border-color: var(--theme-accent-soft) !important;
+            background-color: rgba(var(--theme-accent-rgb), 0.2) !important;
+        }
+
+        #home-accent-presets button:focus-visible {
+            outline: 2px solid var(--theme-accent-soft);
+            outline-offset: 2px;
+        }
+
+        #home-accent-presets [data-home-accent-preset-editor] {
+            display: none;
+        }
+
+        #home-accent-presets [data-home-accent-preset-editor].is-visible {
+            display: flex;
         }
 
         #app-content #sec-home #home-background-button,
@@ -1136,6 +1267,7 @@
         #home-background-status {
             position: fixed;
             z-index: 50;
+            pointer-events: none;
             top: calc(var(--sat) + 3.25rem);
             right: 1rem;
             max-width: min(18rem, calc(100vw - 2rem));
@@ -1144,6 +1276,14 @@
             padding: 0.5rem 0.75rem;
             color: #fff5e9;
             font-size: 0.75rem;
+        }
+
+        #home-background-status.is-bottom {
+            top: auto;
+            right: auto;
+            bottom: calc(98px + var(--sab) + 0.75rem);
+            left: 50%;
+            transform: translateX(-50%);
         }
 
         .bg-blur-overlay {
@@ -1165,7 +1305,7 @@
         #sec-universita > details,
         #shopping-food-list > section,
         #shopping-food-list [data-saved-food-card] {
-            background-color: #E1E5E0 !important;
+            background-color: #E2E2E3 !important;
             background-image: none !important;
             color: #3D2B1F !important;
             border-color: rgba(99, 81, 71, 0.28) !important;
@@ -1175,7 +1315,7 @@
         .home-photo-card,
         .home-tasks-card,
         #sec-spese > .cozy-card {
-            background-color: #E1E5E0 !important;
+            background-color: #E2E2E3 !important;
             background-image: none !important;
             color: #3D2B1F !important;
         }
@@ -1213,7 +1353,7 @@
         }
 
         nav .tab-btn[class~="text-[#e8c2ca]"] {
-            background: #355E3B !important;
+            background: var(--theme-accent) !important;
             color: #F0F0EB !important;
         }
 
@@ -1223,17 +1363,17 @@
         }
 
         #app-content button[class~="bg-[#e8c2ca]"],
-        #app-content button[class~="bg-[#b5c99a]"],
-        #app-content button[class~="bg-[#a8b97b]"],
+        #app-content button[class~="bg-[#d6e0e7]"],
+        #app-content button[class~="bg-[#d6e0e7]"],
         #app-content button[class~="bg-[#e0a98b]"],
         #app-content button[class~="bg-[#f3d5b5]"] {
-            background-color: #004225 !important;
+            background-color: var(--theme-accent) !important;
             background-image: none !important;
             color: #F0F0EB !important;
         }
 
         #app-content button[class*="hover:bg-"]:hover {
-            background-color: #355E3B !important;
+            background-color: var(--theme-accent) !important;
         }
 
         #app-content #home-image-add-1:hover,
@@ -1244,9 +1384,9 @@
 
         .mood-button:hover,
         .mood-button.is-selected {
-            background-color: #355E3B !important;
+            background-color: var(--theme-accent) !important;
             color: #F0F0EB !important;
-            border-color: #004225 !important;
+            border-color: var(--theme-accent) !important;
             box-shadow: none !important;
         }
 
@@ -1273,8 +1413,8 @@
         }
 
         #app-content .tab-section button[class~="bg-[#e8c2ca]"],
-        #app-content .tab-section button[class~="bg-[#b5c99a]"],
-        #app-content .tab-section button[class~="bg-[#a8b97b]"],
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"],
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"],
         #app-content .tab-section button[class~="bg-[#e0a98b]"],
         #app-content .tab-section button[class~="bg-[#f3d5b5]"] {
             color: #F0F0EB !important;
@@ -1288,7 +1428,7 @@
         }
 
         #home-task-progress {
-            background: #004225 !important;
+            background: var(--theme-accent) !important;
             box-shadow: none;
         }
 
@@ -1303,8 +1443,8 @@
         #app-content [class*="text-[#e9b898]"],
         #app-content [class*="text-[#f3d5b5]"],
         #app-content [class*="text-[#f5d6a5]"],
-        #app-content [class*="text-[#b5c99a]"],
-        #app-content [class*="text-[#a8b97b]"],
+        #app-content [class*="text-[#d6e0e7]"],
+        #app-content [class*="text-[#d6e0e7]"],
         #app-content [class*="text-[#c7b3a6]"],
         #app-content [class*="text-[#c9b49b]"],
         #app-content [class*="text-[#9c8a80]"] {
@@ -1319,10 +1459,10 @@
 
         #app-content [class*="bg-[#e8c2ca]"],
         #app-content [class*="bg-[#e2b4bd]"],
-        #app-content [class*="bg-[#b5c99a]"],
-        #app-content [class*="bg-[#a8b97b]"],
+        #app-content [class*="bg-[#d6e0e7]"],
+        #app-content [class*="bg-[#d6e0e7]"],
         #app-content [class*="bg-[#e0a98b]"] {
-            background-color: #004225 !important;
+            background-color: var(--theme-accent) !important;
             background-image: none !important;
         }
 
@@ -1341,7 +1481,7 @@
 
         #app-content input[type="checkbox"],
         #app-content input[type="radio"] {
-            accent-color: #004225;
+            accent-color: var(--theme-accent);
         }
 
         select option {
@@ -1383,19 +1523,19 @@
 
         #app-content [class*="bg-[#e8c2ca]"],
         #app-content [class*="bg-[#e2b4bd]"],
-        #app-content [class*="bg-[#b5c99a]"],
-        #app-content [class*="bg-[#a8b97b]"],
+        #app-content [class*="bg-[#d6e0e7]"],
+        #app-content [class*="bg-[#d6e0e7]"],
         #app-content [class*="bg-[#e0a98b]"] {
             color: #F0F0EB !important;
         }
 
         :root {
-            --autumn-rose: #4D5D53;
-            --autumn-copper: #4D5D53;
-            --autumn-moss: #4D5D53;
-            --autumn-olive: #001f14;
-            --autumn-cream: #4D5D53;
-            --autumn-muted: #4D5D53;
+            --autumn-rose: var(--theme-accent);
+            --autumn-copper: var(--theme-accent);
+            --autumn-moss: var(--theme-accent);
+            --autumn-olive: #25262A;
+            --autumn-cream: var(--theme-accent);
+            --autumn-muted: var(--theme-accent);
         }
 
         #app-content .tab-section :where(*) {
@@ -1412,14 +1552,14 @@
 
         #app-content .tab-section button[class~="bg-[#e8c2ca]"],
         #app-content .tab-section button[class~="bg-[#e2b4bd]"],
-        #app-content .tab-section button[class~="bg-[#b5c99a]"],
-        #app-content .tab-section button[class~="bg-[#a8b97b]"],
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"],
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"],
         #app-content .tab-section button[class~="bg-[#e0a98b]"],
         #app-content .tab-section button[class~="bg-[#f3d5b5]"],
         #app-content .tab-section button[class~="bg-[#e8c2ca]"] *,
         #app-content .tab-section button[class~="bg-[#e2b4bd]"] *,
-        #app-content .tab-section button[class~="bg-[#b5c99a]"] *,
-        #app-content .tab-section button[class~="bg-[#a8b97b]"] *,
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"] *,
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"] *,
         #app-content .tab-section button[class~="bg-[#e0a98b]"] *,
         #app-content .tab-section button[class~="bg-[#f3d5b5]"] * {
             color: #F0F0EB !important;
@@ -1427,31 +1567,31 @@
 
         #app-content .tab-section button[class~="bg-[#e8c2ca]"],
         #app-content .tab-section button[class~="bg-[#e2b4bd]"],
-        #app-content .tab-section button[class~="bg-[#b5c99a]"],
-        #app-content .tab-section button[class~="bg-[#a8b97b]"],
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"],
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"],
         #app-content .tab-section button[class~="bg-[#e0a98b]"],
         #app-content .tab-section button[class~="bg-[#f3d5b5]"],
         #home-task-progress,
         #app-content input[type="checkbox"],
         #app-content input[type="radio"] {
-            background-color: #4D5D53 !important;
-            accent-color: #4D5D53;
+            background-color: var(--theme-accent) !important;
+            accent-color: var(--theme-accent);
         }
 
         #app-content [class~="bg-[#e8c2ca]"],
         #app-content [class~="bg-[#e2b4bd]"],
-        #app-content [class~="bg-[#b5c99a]"],
-        #app-content [class~="bg-[#a8b97b]"],
+        #app-content [class~="bg-[#d6e0e7]"],
+        #app-content [class~="bg-[#d6e0e7]"],
         #app-content [class~="bg-[#e0a98b]"],
         #app-content [class~="bg-[#f3d5b5]"] {
-            background-color: #4D5D53 !important;
+            background-color: var(--theme-accent) !important;
             color: #F0F0EB !important;
         }
 
         #app-content [class~="bg-[#e8c2ca]"] *,
         #app-content [class~="bg-[#e2b4bd]"] *,
-        #app-content [class~="bg-[#b5c99a]"] *,
-        #app-content [class~="bg-[#a8b97b]"] *,
+        #app-content [class~="bg-[#d6e0e7]"] *,
+        #app-content [class~="bg-[#d6e0e7]"] *,
         #app-content [class~="bg-[#e0a98b]"] *,
         #app-content [class~="bg-[#f3d5b5]"] * {
             color: #F0F0EB !important;
@@ -1459,15 +1599,15 @@
 
         #app-content [class*="bg-[#e8c2ca]/"],
         #app-content [class*="bg-[#e2b4bd]/"],
-        #app-content [class*="bg-[#b5c99a]/"],
-        #app-content [class*="bg-[#a8b97b]/"],
+        #app-content [class*="bg-[#d6e0e7]/"],
+        #app-content [class*="bg-[#d6e0e7]/"],
         #app-content [class*="bg-[#e0a98b]/"],
         #app-content [class*="bg-[#f3d5b5]/"] {
-            background-color: rgba(77, 93, 83, 0.16) !important;
+            background-color: rgba(var(--theme-accent-rgb), 0.16) !important;
         }
 
         nav.fixed .tab-btn[class~="text-[#e8c2ca]"] {
-            background: #c3d1b3 !important;
+            background: var(--theme-accent-soft) !important;
             color: #1f1d19 !important;
         }
 
@@ -1482,7 +1622,7 @@
         #app-content .tab-section h4,
         #app-content .tab-section h5,
         #app-content .tab-section button {
-            color: #4D5D53 !important;
+            color: var(--theme-accent) !important;
         }
 
         #app-content #sec-home > header h1,
@@ -1492,14 +1632,14 @@
 
         #app-content .tab-section button[class~="bg-[#e8c2ca]"],
         #app-content .tab-section button[class~="bg-[#e2b4bd]"],
-        #app-content .tab-section button[class~="bg-[#b5c99a]"],
-        #app-content .tab-section button[class~="bg-[#a8b97b]"],
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"],
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"],
         #app-content .tab-section button[class~="bg-[#e0a98b]"],
         #app-content .tab-section button[class~="bg-[#f3d5b5]"],
         #app-content .tab-section button[class~="bg-[#e8c2ca]"] *,
         #app-content .tab-section button[class~="bg-[#e2b4bd]"] *,
-        #app-content .tab-section button[class~="bg-[#b5c99a]"] *,
-        #app-content .tab-section button[class~="bg-[#a8b97b]"] *,
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"] *,
+        #app-content .tab-section button[class~="bg-[#d6e0e7]"] *,
         #app-content .tab-section button[class~="bg-[#e0a98b]"] *,
         #app-content .tab-section button[class~="bg-[#f3d5b5]"] * {
             color: #F0F0EB !important;
@@ -1508,7 +1648,7 @@
         #app-content #home-image-add-1:hover,
         #app-content #home-image-add-2:hover {
             background-color: transparent !important;
-            color: #4D5D53 !important;
+            color: var(--theme-accent) !important;
         }
 
         #app-content #sec-home > header h1,
@@ -1555,15 +1695,15 @@
 
         .home-tool-icon {
             border-radius: 0.85rem !important;
-            background-color: rgba(77, 93, 83, 0.14) !important;
-            color: #4D5D53 !important;
+            background-color: rgba(var(--theme-accent-rgb), 0.14) !important;
+            color: var(--theme-accent) !important;
             box-shadow: none !important;
         }
 
         #current-time {
             border-color: rgba(255, 248, 231, 0.3) !important;
             background-color: rgba(255, 248, 231, 0.94) !important;
-            color: #4D5D53 !important;
+            color: var(--theme-accent) !important;
         }
 
         #home-task-progress {
@@ -1582,7 +1722,7 @@
             .cozy-card:hover,
             .cozy-row:hover,
             .diary-day-button:hover {
-                border-color: rgba(77, 93, 83, 0.32) !important;
+                border-color: rgba(var(--theme-accent-rgb), 0.32) !important;
             }
         }
 
@@ -1601,14 +1741,14 @@
 
         #app-content #sec-home .cozy-card button[class~="bg-[#e8c2ca]"],
         #app-content #sec-home .cozy-card button[class~="bg-[#e2b4bd]"],
-        #app-content #sec-home .cozy-card button[class~="bg-[#b5c99a]"],
-        #app-content #sec-home .cozy-card button[class~="bg-[#a8b97b]"],
+        #app-content #sec-home .cozy-card button[class~="bg-[#d6e0e7]"],
+        #app-content #sec-home .cozy-card button[class~="bg-[#d6e0e7]"],
         #app-content #sec-home .cozy-card button[class~="bg-[#e0a98b]"],
         #app-content #sec-home .cozy-card button[class~="bg-[#f3d5b5]"],
         #app-content #sec-home .cozy-card button[class~="bg-[#e8c2ca]"] *,
         #app-content #sec-home .cozy-card button[class~="bg-[#e2b4bd]"] *,
-        #app-content #sec-home .cozy-card button[class~="bg-[#b5c99a]"] *,
-        #app-content #sec-home .cozy-card button[class~="bg-[#a8b97b]"] *,
+        #app-content #sec-home .cozy-card button[class~="bg-[#d6e0e7]"] *,
+        #app-content #sec-home .cozy-card button[class~="bg-[#d6e0e7]"] *,
         #app-content #sec-home .cozy-card button[class~="bg-[#e0a98b]"] *,
         #app-content #sec-home .cozy-card button[class~="bg-[#f3d5b5]"] * {
             color: #F0F0EB !important;
@@ -1623,29 +1763,29 @@
         }
 
         #sec-universita .uni-schedule-card {
-            background: #E1E5E0 !important;
+            background: #E2E2E3 !important;
         }
 
         #sec-universita #uni-schedule-head th {
-            background-color: #CDD5CE !important;
-            border-color: #AEB9B0 !important;
+            background-color: #CACACD !important;
+            border-color: #B7B7B9 !important;
         }
 
         #sec-universita #uni-schedule-body th {
-            background-color: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
         }
 
         #sec-universita #uni-schedule-body td {
-            background-color: #E1E5E0 !important;
-            border-color: #C1CAC2 !important;
+            background-color: #E2E2E3 !important;
+            border-color: #BEBEC1 !important;
         }
 
         #sec-universita .exam-content select,
         #sec-universita .exam-content select option {
-            background-color: #D5DDD6 !important;
+            background-color: #D6D6D8 !important;
             color: #3D2B1F !important;
-            border-color: #AEB9B0 !important;
+            border-color: #B7B7B9 !important;
         }
 
         #sec-universita .exam-content select[id^="status-"] {
@@ -1654,9 +1794,9 @@
             min-width: 0;
             min-height: 2rem;
             padding: 0.35rem 1.55rem 0.35rem 0.65rem !important;
-            border: 1px solid #AEB9B0 !important;
+            border: 1px solid #B7B7B9 !important;
             border-radius: 999px !important;
-            background-color: #E1E5E0 !important;
+            background-color: #E2E2E3 !important;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%234D5D53' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
             background-repeat: no-repeat !important;
             background-position: right 0.45rem center !important;
@@ -1669,18 +1809,18 @@
         }
 
         #sec-universita .exam-content select[id^="status-"]:focus-visible {
-            outline: 2px solid #4D5D53 !important;
+            outline: 2px solid var(--theme-accent) !important;
             outline-offset: 2px;
         }
 
         #sec-universita .exam-content input[id^="grade-"] {
-            background-color: #E1E5E0 !important;
+            background-color: #E2E2E3 !important;
             color: #3D2B1F !important;
         }
 
         #sec-universita .exam-content div:has(> input[id^="grade-"]) {
-            background-color: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
         }
 
         #sec-universita .exam-content input[id^="grade-"]::placeholder {
@@ -1689,7 +1829,7 @@
         }
 
         #sec-universita .exam-content input[id^="grade-"] + span {
-            color: #4D5D53 !important;
+            color: var(--theme-accent) !important;
         }
 
         #sec-universita .exam-row.exam-status-todo {
@@ -1731,8 +1871,8 @@
         }
 
         #sec-casa [class*="justify-between"][class*="p-3"] {
-            background-color: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
         }
 
         #sec-casa > .cozy-card {
@@ -1783,13 +1923,13 @@
         }
 
         #sec-gym .cozy-inset-panel {
-            background-color: #E1E5E0 !important;
-            border-color: #C1CAC2 !important;
+            background-color: #E2E2E3 !important;
+            border-color: #BEBEC1 !important;
         }
 
         #sec-gym .gym-day-cell {
-            background-color: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
             color: #3D2B1F !important;
         }
 
@@ -1798,8 +1938,8 @@
         }
 
         #sec-gym .gym-day-cell:has(input:checked) {
-            background-color: #4D5D53 !important;
-            border-color: #4D5D53 !important;
+            background-color: var(--theme-accent) !important;
+            border-color: var(--theme-accent) !important;
         }
 
         #sec-gym .gym-day-cell:has(input:checked) span {
@@ -1807,13 +1947,13 @@
         }
 
         #sec-gym .gym-day-cell.ring-2 {
-            outline: 2px solid #4D5D53;
+            outline: 2px solid var(--theme-accent);
             outline-offset: 1px;
         }
 
         #sec-gym details .flex.items-center.justify-between button {
-            background-color: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
             color: #3D2B1F !important;
         }
 
@@ -1825,8 +1965,8 @@
         #sec-ricette .recipe-category-surface,
         #sec-ricette .recipe-edit-form,
         #sec-ricette .recipe-card {
-            background: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
             color: #3D2B1F !important;
             box-shadow: 0 4px 14px rgba(61, 43, 31, 0.08) !important;
         }
@@ -1842,21 +1982,21 @@
         }
 
         #sec-ricette .recipe-add-trigger {
-            background: #E1E5E0 !important;
-            border-color: #AEB9B0 !important;
-            color: #4D5D53 !important;
+            background: #E2E2E3 !important;
+            border-color: #B7B7B9 !important;
+            color: var(--theme-accent) !important;
         }
 
         #sec-ricette .recipe-add-trigger:hover {
-            background: #CDD5CE !important;
-            border-color: #4D5D53 !important;
+            background: #CACACD !important;
+            border-color: var(--theme-accent) !important;
         }
 
         #sec-ricette .cozy-input,
         #sec-ricette .recipe-edit-form input,
         #sec-ricette .recipe-edit-form textarea {
-            background-color: #E1E5E0 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #E2E2E3 !important;
+            border-color: #B7B7B9 !important;
             color: #3D2B1F !important;
         }
 
@@ -1869,34 +2009,101 @@
 
         #sec-ricette .recipe-category-delete,
         #sec-ricette .recipe-card-actions button {
-            background-color: #E1E5E0 !important;
-            border: 1px solid #AEB9B0 !important;
-            color: #4D5D53 !important;
+            background-color: #E2E2E3 !important;
+            border: 1px solid #B7B7B9 !important;
+            color: var(--theme-accent) !important;
         }
 
         #sec-ricette .recipe-card-actions button * {
-            color: #4D5D53 !important;
+            color: var(--theme-accent) !important;
         }
 
         #sec-ricette .recipe-card-photo,
         #sec-ricette [id^="recipe-photo-placeholder-"] {
-            border-color: #AEB9B0 !important;
-            color: #4D5D53 !important;
+            border-color: #B7B7B9 !important;
+            color: var(--theme-accent) !important;
         }
 
         #sec-home .cozy-card,
         #sec-home .home-photo-card,
         #sec-home .home-tasks-card {
-            background-color: #E1E5E0 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #E2E2E3 !important;
+            border-color: #B7B7B9 !important;
+        }
+
+        #app-content #sec-home .home-space-button {
+            position: relative;
+            min-height: 5rem;
+            overflow: hidden;
+            border: 1px solid rgba(var(--theme-accent-rgb), 0.3) !important;
+            border-radius: 1.25rem !important;
+            background-color: #F0F0EB !important;
+            box-shadow: 0 8px 18px rgba(61, 43, 31, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        #app-content #sec-home .home-space-button::before {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.8), transparent 72%);
+            content: "";
+            pointer-events: none;
+        }
+
+        #app-content #sec-home .home-space-button > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        #app-content #sec-home .home-space-icon {
+            display: grid;
+            width: 2.5rem;
+            height: 2.5rem;
+            place-items: center;
+            border-radius: 0.9rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        #app-content #sec-home .home-space-icon--training {
+            background-color: #D6E0E7 !important;
+        }
+
+        #app-content #sec-home .home-space-icon--weight {
+            background-color: #E8C2CA !important;
+        }
+
+        #app-content #sec-home .home-space-icon--meals {
+            background-color: #E0A98B !important;
+        }
+
+        #app-content #sec-home .home-space-icon--recipes {
+            background-color: #F3D5B5 !important;
+        }
+
+        #app-content #sec-home .home-space-button:active {
+            transform: scale(0.97);
+        }
+
+        @media (hover: hover) {
+            #app-content #sec-home .home-space-button:hover {
+                transform: translateY(-2px);
+                border-color: rgba(var(--theme-accent-rgb), 0.55) !important;
+                box-shadow: 0 13px 24px rgba(61, 43, 31, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #app-content #sec-home .home-space-button {
+                transition: none;
+            }
         }
 
         #sec-home .mood-button:not(.is-selected),
         #sec-home .home-image-frame,
         #home-task-input,
         #home-task-list .cozy-row {
-            background: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
             color: #3D2B1F !important;
         }
 
@@ -1906,26 +2113,26 @@
         }
 
         #sec-diario #diary-textarea {
-            background-color: #E1E5E0 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #E2E2E3 !important;
+            border-color: #B7B7B9 !important;
             color: #3D2B1F !important;
         }
 
         #sec-diario #diary-timeline .diary-day-button:not(.scale-105) {
-            background: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
             color: #3D2B1F !important;
         }
 
         #sec-diario #diary-timeline .diary-day-button.scale-105 {
-            background: #4D5D53 !important;
-            border-color: #4D5D53 !important;
+            background: var(--theme-accent) !important;
+            border-color: var(--theme-accent) !important;
             color: #F0F0EB !important;
         }
 
         #sec-diario button:not(#diary-save-btn):not(.diary-day-button) {
-            background-color: #D5DDD6 !important;
-            border-color: #AEB9B0 !important;
+            background-color: #D6D6D8 !important;
+            border-color: #B7B7B9 !important;
             color: #3D2B1F !important;
         }
 
@@ -1954,7 +2161,7 @@
             z-index: -1;
             inset: 2% 0;
             border-radius: 50%;
-            background: radial-gradient(ellipse, rgba(37, 65, 51, 0.55) 0%, rgba(37, 65, 51, 0.38) 44%, rgba(37, 65, 51, 0.16) 72%, rgba(37, 65, 51, 0) 92%);
+            background: radial-gradient(ellipse, rgba(72, 74, 79, 0.55) 0%, rgba(72, 74, 79, 0.38) 44%, rgba(72, 74, 79, 0.16) 72%, rgba(72, 74, 79, 0) 92%);
             filter: blur(14px);
             content: "";
         }
@@ -1966,34 +2173,8 @@
             box-shadow: none !important;
         }
 
-        #app-content #sec-home .home-backup h2,
-        #app-content #sec-home .home-backup button,
-        #app-content #sec-home .home-backup label {
-            color: #F0F0EB !important;
-        }
-
-        #app-content #sec-home .home-backup button i,
-        #app-content #sec-home .home-backup label i {
-            color: #b5c99a !important;
-        }
-
-        #app-content #sec-home .home-backup p {
-            color: #c7b3a6 !important;
-        }
-
         #app-content #sec-home .home-space-heading {
             color: #F0F0EB !important;
-        }
-
-        #app-content #sec-home .home-backup h2 i {
-            color: #b5c99a !important;
-        }
-
-        #app-content #sec-home .home-backup button {
-            padding: 0 !important;
-            border: 0 !important;
-            background: transparent !important;
-            box-shadow: none !important;
         }
 
         #sec-alimentazione .meal-option-text {
@@ -2064,7 +2245,7 @@
         }
 
         #sec-peso #weight-history-list .weight-history-entry {
-            background: #ced6ce !important;
+            background: #d2d2d4 !important;
             background-image: none !important;
         }
 
@@ -2077,8 +2258,8 @@
         }
 
         #sec-alimentazione .meal-day-tab[aria-selected="true"]:not([data-is-today="true"]) {
-            border-color: #4D5D53;
-            background: #4D5D53;
+            border-color: var(--theme-accent);
+            background: var(--theme-accent);
             color: #fff !important;
         }
 
@@ -2101,7 +2282,7 @@
         }
 
         #sec-gym .workout-quadrant h3 {
-            color: #4D5D53 !important;
+            color: var(--theme-accent) !important;
         }
 
         #sec-gym .workout-split-fields {
@@ -2184,7 +2365,7 @@
         }
 
         #workout-zoom-modal .workout-quadrant-expanded h3 {
-            color: #4D5D53;
+            color: var(--theme-accent);
             flex: 1;
             text-align: center;
         }
@@ -2285,39 +2466,6 @@
             display: none;
         }
 
-        #sec-home .home-tool-card:not(.home-tasks-card) {
-            padding: 0.5rem !important;
-            gap: 0.4rem !important;
-        }
-
-        #sec-home .home-tool-card:not(.home-tasks-card) > :not([hidden]) ~ :not([hidden]) {
-            margin-top: 0.4rem !important;
-        }
-
-        #app-content #sec-home .home-meal-plan-button {
-        min-height: 4rem !important;
-        border-color: rgba(77, 93, 83, 0.25) !important;
-        background: #E1E5E0 !important;
-        color: #3D2B1F !important;
-        box-shadow: none !important;
-        transition: none !important;
-        }
-
-        #app-content #sec-home .home-meal-plan-button:hover,
-        #app-content #sec-home .home-meal-plan-button:focus,
-        #app-content #sec-home .home-meal-plan-button:active {
-            border-color: rgba(77, 93, 83, 0.25) !important;
-            background: #E1E5E0 !important;
-            color: #3D2B1F !important;
-            box-shadow: none !important;
-            filter: none !important;
-            transform: none !important;
-        }
-
-        #app-content #sec-home .home-meal-plan-button i {
-            color: #4D5D53 !important;
-        }
-
         @media (max-width: 480px) {
             #home-background-button {
                 width: 1.75rem;
@@ -2345,6 +2493,10 @@
                 margin-top: 0.5rem !important;
             }
 
+            #sec-home > :not([hidden]) ~ .home-space-section {
+                margin-top: 0.75rem !important;
+            }
+
             #sec-home .home-tasks-card {
                 margin-top: 0.5rem;
             }
@@ -2358,44 +2510,8 @@
                 display: none;
             }
 
-            #sec-home > :not([hidden]) ~ .home-backup {
-                margin-top: 0.75rem !important;
-            }
-
             #app-content #sec-home > header + div.grid {
                 margin-top: 0.5rem !important;
-            }
-
-            #sec-home .home-tool-card:not(.home-tasks-card) > div:first-child {
-                justify-content: center;
-            }
-
-            #sec-home .home-tool-card:not(.home-tasks-card) {
-                padding-top: 0.65rem !important;
-                padding-bottom: 0.65rem !important;
-            }
-
-            #sec-home .home-tool-card:not(.home-tasks-card) h2 {
-                font-size: 0.9rem !important;
-                line-height: 1.25;
-                text-align: center;
-                white-space: nowrap;
-            }
-
-            #app-content #sec-home .home-meal-plan-button {
-                min-height: 3.75rem !important;
-                height: 3.75rem !important;
-                padding: 0.3rem !important;
-                gap: 0.3rem !important;
-            }
-
-            #app-content #sec-home .home-meal-plan-button i {
-                font-size: 0.9rem;
-            }
-
-            #app-content #sec-home .home-meal-plan-button span {
-                font-size: 0.65rem;
-                line-height: 1.1;
             }
 
             #sec-home .home-weather {
@@ -2412,14 +2528,14 @@
             }
 
             #sec-home .home-weather > div:first-child p:first-child {
-                font-size: 0.72rem !important;
+                font-size: 0.78rem !important;
                 line-height: 1.15;
                 white-space: nowrap;
             }
 
             #sec-home .home-weather #weather-location {
                 margin-top: 0.15rem;
-                font-size: 0.68rem !important;
+                font-size: 0.74rem !important;
                 line-height: 1.15;
             }
 
@@ -2429,17 +2545,17 @@
             }
 
             #sec-home .home-weather #weather-icon {
-                font-size: 1.5rem;
+                font-size: 1.65rem;
                 line-height: 1;
             }
 
             #sec-home .home-weather #weather-temperature {
-                font-size: 1.2rem;
+                font-size: 1.35rem;
                 line-height: 1.2;
             }
 
             #sec-home .home-weather #weather-summary {
-                font-size: 0.68rem !important;
+                font-size: 0.74rem !important;
                 line-height: 1.15;
             }
 
@@ -2453,13 +2569,13 @@
             }
 
             #sec-home .home-weather > div:last-child > div > p:first-child {
-                font-size: 0.56rem !important;
+                font-size: 0.62rem !important;
                 line-height: 1.15;
                 white-space: nowrap;
             }
 
             #sec-home .home-weather > div:last-child > div > p:last-child {
-                font-size: 0.65rem !important;
+                font-size: 0.72rem !important;
                 line-height: 1.15;
                 white-space: nowrap;
             }
@@ -2571,6 +2687,121 @@
 
         }
 
+        :root {
+            --theme-accent: #526678;
+            --theme-accent-rgb: 82, 102, 120;
+            --theme-accent-soft: #d6e0e7;
+            --theme-accent-contrast: #F0F0EB;
+            --check-accent: var(--theme-accent);
+        }
+
+        #app-content input[type="checkbox"],
+        #app-content input[type="radio"] {
+            accent-color: var(--check-accent) !important;
+        }
+
+        #home-task-progress {
+            background: var(--check-accent) !important;
+        }
+
+        #sec-gym .gym-day-cell:has(input:checked),
+        #sec-alimentazione .meal-day-tab[aria-selected="true"]:not([data-is-today="true"]),
+        #sec-diario #diary-timeline .diary-day-button.scale-105 {
+            background-color: var(--check-accent) !important;
+            border-color: var(--check-accent) !important;
+        }
+
+        #app-content [class*="text-[#d6e0e7]"] {
+            color: var(--theme-accent) !important;
+        }
+
+        #app-content [class*="text-[#526678]"] {
+            color: var(--theme-accent) !important;
+        }
+
+        #app-content [class*="bg-[#d6e0e7]/"],
+        #app-content [class*="bg-[#526678]/"] {
+            background-color: rgba(var(--theme-accent-rgb), 0.16) !important;
+        }
+
+        #app-content [class~="bg-[#d6e0e7]"],
+        #app-content [class~="bg-[#526678]"] {
+            background-color: var(--theme-accent) !important;
+            color: var(--theme-accent-contrast) !important;
+        }
+
+        #app-content [class~="bg-[#d6e0e7]"] *,
+        #app-content [class~="bg-[#526678]"] * {
+            color: var(--theme-accent-contrast) !important;
+        }
+
+        #app-content [class*="border-[#d6e0e7]"],
+        #app-content [class*="border-[#526678]"] {
+            border-color: var(--theme-accent) !important;
+        }
+
+        .mood-button:hover,
+        .mood-button.is-selected,
+        #sec-gym .gym-day-cell:has(input:checked),
+        #sec-alimentazione .meal-day-tab[aria-selected="true"]:not([data-is-today="true"]),
+        #sec-diario #diary-timeline .diary-day-button.scale-105 {
+            color: var(--theme-accent-contrast) !important;
+        }
+
+        #sec-gym .gym-day-cell:has(input:checked) span {
+            color: var(--theme-accent-contrast) !important;
+        }
+
+        nav.fixed .tab-btn[class~="text-[#e8c2ca]"] {
+            background: var(--theme-accent-soft) !important;
+            color: var(--theme-accent) !important;
+        }
+
+        nav.fixed .tab-btn[class~="text-[#e8c2ca]"] i,
+        nav.fixed .tab-btn[class~="text-[#e8c2ca]"] span {
+            color: var(--theme-accent) !important;
+        }
+
+        #app-content input[type="checkbox"],
+        #app-content input[type="radio"] {
+            accent-color: var(--theme-accent) !important;
+        }
+
+        #home-task-progress {
+            background: var(--theme-accent) !important;
+        }
+
+        #sec-diario #diary-calendar-grid {
+            align-items: stretch;
+        }
+
+        #sec-diario .diary-calendar-day {
+            min-height: 2.5rem;
+        }
+
+        #sec-diario button:not(#diary-save-btn).diary-calendar-day.is-active {
+            background-color: var(--theme-accent) !important;
+            border-color: var(--theme-accent) !important;
+            color: var(--theme-accent-contrast) !important;
+        }
+
+        #sec-diario button:not(#diary-save-btn).diary-calendar-day.is-today:not(.is-active) {
+            border-color: var(--theme-accent) !important;
+        }
+
+        #sec-diario button:not(#diary-save-btn).diary-calendar-day.is-future {
+            cursor: not-allowed;
+            opacity: 0.4;
+        }
+
+        #sec-diario .diary-calendar-note {
+            background-color: var(--theme-accent);
+        }
+
+        #sec-diario .diary-calendar-day.is-active .diary-calendar-note {
+            background-color: var(--theme-accent-contrast);
+        }
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between overflow-x-hidden relative selection:bg-[#e2b4bd]/30">
@@ -2589,113 +2820,157 @@
             <header>
                 <div class="min-w-0 space-y-0.5">
                     <p class="text-[9px] uppercase tracking-[0.16em] text-[#e0a98b] font-bold">Il tuo spazio, il tuo ritmo</p>
-                    <h1 id="greeting-text" class="text-2xl sm:text-3xl font-cloud font-bold text-[#f7f0eb] drop-shadow-md">Buongiorno, Marina! 🌲</h1>
+                    <h1 id="greeting-text" class="text-2xl sm:text-3xl font-cloud font-bold text-[#f7f0eb] drop-shadow-md">Buongiorno, Marina! ❄️</h1>
                     <p class="text-xs text-[#c7b3a6]" aria-hidden="true">&nbsp;</p>
                 </div>
                 <div id="home-background-controls">
-                    <button id="home-background-button" type="button" aria-label="Impostazioni sfondo" aria-expanded="false" aria-controls="home-background-settings" title="Cambia immagine e sfocatura" onclick="toggleHomeBackgroundSettings()">
+                    <button id="home-background-button" type="button" aria-label="Impostazioni sfondo" aria-expanded="false" aria-controls="home-background-settings" title="Immagine, accenti e sfocatura" onclick="toggleHomeBackgroundSettings()">
                         <i class="fa-regular fa-image" aria-hidden="true"></i>
                     </button>
-                    <div id="home-background-settings" class="hidden">
-                        <button id="home-background-select" type="button" onclick="document.getElementById('home-background-input').click()">
+                    <div id="home-background-settings" class="hidden no-scrollbar">
+                        <div class="mb-3 flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="text-xs font-bold">Aspetto della Home</h2>
+                                <p data-hide-in-preview-expanded class="mt-0.5 text-[10px]">Personalizza sfondo e accenti.</p>
+                            </div>
+                            <button type="button" onclick="toggleHomeBackgroundSettings()" aria-label="Chiudi impostazioni aspetto" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20">
+                                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <button id="home-background-select" data-hide-in-preview-expanded type="button" onclick="document.getElementById('home-background-input').click()">
                             <i class="fa-regular fa-image mr-2" aria-hidden="true"></i>Scegli immagine
                         </button>
-                        <label for="home-background-blur" class="mt-3 block">
-                            <span class="text-[9px] font-bold uppercase tracking-[0.12em]">Sfocatura</span>
-                            <span class="mt-1 flex items-center gap-2">
-                                <input id="home-background-blur" type="range" min="0" max="20" step="1" value="2" aria-label="Regola la sfocatura dello sfondo" oninput="updateHomeBackgroundBlur(event)" onchange="saveHomeBackgroundSetting(event, 'home-background-blur')">
-                                <output id="home-background-blur-value" for="home-background-blur">2 px</output>
-                            </span>
-                        </label>
-                        <label for="home-background-brightness" class="mt-3 block">
-                            <span class="text-[9px] font-bold uppercase tracking-[0.12em]">Luminosità</span>
-                            <span class="mt-1 flex items-center gap-2">
-                                <input id="home-background-brightness" type="range" min="50" max="150" step="5" value="100" aria-label="Regola la luminosità dello sfondo" oninput="updateHomeBackgroundBrightness(event)" onchange="saveHomeBackgroundSetting(event, 'home-background-brightness')">
-                                <output id="home-background-brightness-value" for="home-background-brightness">100%</output>
-                            </span>
-                        </label>
-                        <fieldset class="mt-3">
-                            <legend class="text-[9px] font-bold uppercase tracking-[0.12em]">Posizione</legend>
-                            <label for="home-background-position-x" class="mt-1 block">
-                                <span class="text-[10px]">Orizzontale</span>
+                        <fieldset data-hide-in-preview-expanded class="mt-3 border-t border-white/10 pt-2" aria-label="Colore pulsanti e accenti">
+                            <div id="home-accent-presets" class="mt-2 grid grid-cols-4 gap-1.5" role="group" aria-label="Colori suggeriti">
+                                <div class="relative">
+                                    <button type="button" data-home-accent-preset="#526678" data-home-accent-preset-index="0" aria-label="Applica colore Ardesia" aria-pressed="false" onclick="setHomeAccentColor(this.dataset.homeAccentPreset)" ondblclick="showHomeAccentPresetEditor(0)" class="flex w-full flex-col items-center gap-1 rounded-md border border-white/10 px-1 py-1 text-[9px]">
+                                        <span data-home-accent-swatch class="h-5 w-5 rounded-full border border-white/40" style="background-color:#526678"></span><span>Ardesia</span>
+                                    </button>
+                                    <label for="home-accent-preset-color-0" data-home-accent-preset-editor="0" aria-hidden="true" title="Modifica colore Ardesia" class="absolute right-0.5 top-0.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#1b1a19]">
+                                        <i class="fa-solid fa-pen text-[8px]" aria-hidden="true"></i>
+                                        <input id="home-accent-preset-color-0" type="color" value="#526678" class="sr-only" aria-label="Modifica colore Ardesia" onchange="updateHomeAccentPreset(event, 0)">
+                                    </label>
+                                </div>
+                                <div class="relative">
+                                    <button type="button" data-home-accent-preset="#833434" data-home-accent-preset-index="1" aria-label="Applica colore Bordeaux" aria-pressed="false" onclick="setHomeAccentColor(this.dataset.homeAccentPreset)" ondblclick="showHomeAccentPresetEditor(1)" class="flex w-full flex-col items-center gap-1 rounded-md border border-white/10 px-1 py-1 text-[9px]">
+                                        <span data-home-accent-swatch class="h-5 w-5 rounded-full border border-white/40" style="background-color:#833434"></span><span>Bordeaux</span>
+                                    </button>
+                                    <label for="home-accent-preset-color-1" data-home-accent-preset-editor="1" aria-hidden="true" title="Modifica colore Bordeaux" class="absolute right-0.5 top-0.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#1b1a19]">
+                                        <i class="fa-solid fa-pen text-[8px]" aria-hidden="true"></i>
+                                        <input id="home-accent-preset-color-1" type="color" value="#833434" class="sr-only" aria-label="Modifica colore Bordeaux" onchange="updateHomeAccentPreset(event, 1)">
+                                    </label>
+                                </div>
+                                <div class="relative">
+                                    <button type="button" data-home-accent-preset="#78677f" data-home-accent-preset-index="2" aria-label="Applica colore Malva" aria-pressed="false" onclick="setHomeAccentColor(this.dataset.homeAccentPreset)" ondblclick="showHomeAccentPresetEditor(2)" class="flex w-full flex-col items-center gap-1 rounded-md border border-white/10 px-1 py-1 text-[9px]">
+                                        <span data-home-accent-swatch class="h-5 w-5 rounded-full border border-white/40" style="background-color:#78677f"></span><span>Malva</span>
+                                    </button>
+                                    <label for="home-accent-preset-color-2" data-home-accent-preset-editor="2" aria-hidden="true" title="Modifica colore Malva" class="absolute right-0.5 top-0.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#1b1a19]">
+                                        <i class="fa-solid fa-pen text-[8px]" aria-hidden="true"></i>
+                                        <input id="home-accent-preset-color-2" type="color" value="#78677f" class="sr-only" aria-label="Modifica colore Malva" onchange="updateHomeAccentPreset(event, 2)">
+                                    </label>
+                                </div>
+                                <div class="relative">
+                                    <button type="button" data-home-accent-preset="#55595e" data-home-accent-preset-index="3" aria-label="Applica colore Grafite" aria-pressed="false" onclick="setHomeAccentColor(this.dataset.homeAccentPreset)" ondblclick="showHomeAccentPresetEditor(3)" class="flex w-full flex-col items-center gap-1 rounded-md border border-white/10 px-1 py-1 text-[9px]">
+                                        <span data-home-accent-swatch class="h-5 w-5 rounded-full border border-white/40" style="background-color:#55595e"></span><span>Grafite</span>
+                                    </button>
+                                    <label for="home-accent-preset-color-3" data-home-accent-preset-editor="3" aria-hidden="true" title="Modifica colore Grafite" class="absolute right-0.5 top-0.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#1b1a19]">
+                                        <i class="fa-solid fa-pen text-[8px]" aria-hidden="true"></i>
+                                        <input id="home-accent-preset-color-3" type="color" value="#55595e" class="sr-only" aria-label="Modifica colore Grafite" onchange="updateHomeAccentPreset(event, 3)">
+                                    </label>
+                                </div>
+                            </div>
+                            <label for="home-accent-color" class="mt-2 flex items-center justify-between gap-2">
+                                <span class="text-[10px]">Personalizzato</span>
                                 <span class="flex items-center gap-2">
-                                    <input id="home-background-position-x" type="range" min="0" max="100" step="5" value="50" aria-label="Posizione orizzontale dello sfondo" oninput="updateHomeBackgroundPosition(event)" onchange="saveHomeBackgroundSetting(event, 'home-background-position-x')">
-                                    <output id="home-background-position-x-value" for="home-background-position-x">50%</output>
-                                </span>
-                            </label>
-                            <label for="home-background-position-y" class="mt-2 block">
-                                <span class="text-[10px]">Verticale</span>
-                                <span class="flex items-center gap-2">
-                                    <input id="home-background-position-y" type="range" min="0" max="100" step="5" value="50" aria-label="Posizione verticale dello sfondo" oninput="updateHomeBackgroundPosition(event)" onchange="saveHomeBackgroundSetting(event, 'home-background-position-y')">
-                                    <output id="home-background-position-y-value" for="home-background-position-y">50%</output>
+                                    <output id="home-accent-color-value" for="home-accent-color" class="text-[10px]">#526678</output>
+                                    <input id="home-accent-color" type="color" value="#526678" aria-label="Scegli un colore personalizzato per pulsanti e accenti" oninput="updateHomeAccentColor(event)" onchange="saveHomeBackgroundSetting(event, 'home-accent-color')">
                                 </span>
                             </label>
                         </fieldset>
+                        <fieldset data-hide-in-preview-expanded class="mt-3 border-t border-white/10 pt-2">
+                            <legend class="text-[9px] font-bold uppercase tracking-[0.12em]">Regolazioni sfondo</legend>
+                            <label for="home-background-blur" class="mt-2 block">
+                                <span class="text-[10px]">Sfocatura</span>
+                                <span class="mt-1 flex items-center gap-2">
+                                    <input id="home-background-blur" type="range" min="0" max="20" step="1" value="2" aria-label="Regola la sfocatura dello sfondo" oninput="updateHomeBackgroundBlur(event)" onchange="saveHomeBackgroundSetting(event, 'home-background-blur')">
+                                    <output id="home-background-blur-value" for="home-background-blur">2 px</output>
+                                </span>
+                            </label>
+                            <label for="home-background-brightness" class="mt-2 block">
+                                <span class="text-[10px]">Luminosità</span>
+                                <span class="mt-1 flex items-center gap-2">
+                                    <input id="home-background-brightness" type="range" min="50" max="150" step="5" value="100" aria-label="Regola la luminosità dello sfondo" oninput="updateHomeBackgroundBrightness(event)" onchange="saveHomeBackgroundSetting(event, 'home-background-brightness')">
+                                    <output id="home-background-brightness-value" for="home-background-brightness">100%</output>
+                                </span>
+                            </label>
+                        </fieldset>
+                        <fieldset id="home-background-position-settings" class="mt-3 border-t border-white/10 pt-2">
+                            <legend data-hide-in-preview-expanded class="text-[9px] font-bold uppercase tracking-[0.12em]">Posizione</legend>
+                            <p data-hide-in-preview-expanded class="mt-1 text-[9px]">Trascina l’anteprima del telefono per spostare lo sfondo.</p>
+                            <button id="home-background-preview-toggle" type="button" aria-expanded="false" aria-controls="home-background-preview-frame" class="mx-auto mt-2 flex items-center gap-1 rounded-full border border-white/20 px-2 py-1 text-[9px]">
+                                <i class="fa-solid fa-expand" aria-hidden="true"></i>
+                                <span>Espandi anteprima</span>
+                            </button>
+                            <div id="home-background-preview-frame" class="mx-auto mt-2 hidden" role="group" aria-label="Anteprima dello sfondo nel formato dello schermo">
+                                <div id="home-background-position-preview" role="img" aria-label="Anteprima sfondo: trascina per spostare, pizzica o usa la rotella per zoomare" title="Trascina per spostare; pizzica o usa la rotella per zoomare">
+                                    <div id="home-background-position-preview-image" aria-hidden="true"></div>
+                                    <span id="home-background-position-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center text-[9px] text-white/70">Scegli una foto per l’anteprima</span>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <button data-hide-in-preview-expanded type="button" onclick="resetHomeAppearanceSettings()" class="mt-3 w-full rounded-md border border-white/20 px-2 py-1.5 text-[10px] font-semibold">
+                            <i class="fa-solid fa-arrow-rotate-left mr-1" aria-hidden="true"></i> Ripristina regolazioni
+                        </button>
                     </div>
                     <input id="home-background-input" type="file" accept="image/*" class="hidden" aria-label="Scegli una foto come sfondo" onchange="handleHomeBackgroundChange(event)">
                 </div>
             </header>
 
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid min-h-44 grid-cols-2 items-stretch gap-2.5">
                 <div class="home-weather cozy-card min-w-0 rounded-xl p-3 text-left space-y-2">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="text-[9px] uppercase tracking-[0.1em] text-[#c7b3a6]">Meteo di oggi</p>
-                            <p id="weather-location" class="truncate text-[9px] text-[#9c8a80] mt-0.5">In attesa della posizione</p>
+                            <p class="text-[10px] uppercase tracking-[0.1em] text-[#c7b3a6]">Meteo di oggi</p>
+                            <p id="weather-location" class="truncate text-[10px] text-[#9c8a80] mt-0.5">In attesa della posizione</p>
                         </div>
                         <button id="weather-refresh" type="button" onclick="initWeather()" aria-label="Aggiorna meteo" title="Aggiorna meteo" class="w-7 h-7 shrink-0 rounded-full bg-[#e0a98b]/10 text-[#e0a98b] hover:bg-[#e0a98b]/20 active:scale-90 transition-all">
                             <i id="weather-refresh-icon" class="fa-solid fa-rotate-right text-[10px]"></i>
                         </button>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <span id="weather-icon" class="text-3xl" aria-hidden="true">☁️</span>
+                        <span id="weather-icon" class="text-4xl" aria-hidden="true">☁️</span>
                         <div class="min-w-0">
                             <p id="weather-temperature" class="font-cloud font-semibold text-2xl text-[#f7f0eb]">--°C</p>
-                            <p id="weather-summary" class="truncate font-cloud font-bold text-[10px] text-[#e8c2ca]">Caricamento...</p>
+                            <p id="weather-summary" class="truncate font-cloud font-bold text-[11px] text-[#e8c2ca]">Caricamento...</p>
+                            <p id="weather-apparent-temperature" class="mt-0.5 text-[10px] font-semibold text-[#c7b3a6]">Percepita --°C</p>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5 border-t border-[#e2b4bd]/10 pt-1.5">
-                        <div><p class="text-[8px] uppercase text-[#9c8a80]">Max / min</p><p id="weather-high-low" class="mt-0.5 text-[10px] font-bold text-[#f7f0eb]">--</p></div>
-                        <div><p class="text-[8px] uppercase text-[#9c8a80]">Pioggia</p><p id="weather-rain" class="mt-0.5 text-[10px] font-bold text-[#f7f0eb]">--</p></div>
+                        <div><p class="text-[9px] uppercase text-[#9c8a80]">Max / min</p><p id="weather-high-low" class="mt-0.5 text-[11px] font-bold text-[#f7f0eb]">--</p></div>
+                        <div><p class="text-[9px] uppercase text-[#9c8a80]">Pioggia</p><p id="weather-rain" class="mt-0.5 text-[11px] font-bold text-[#f7f0eb]">--</p></div>
+                        <div><p class="text-[9px] uppercase text-[#9c8a80]">Vento</p><p id="weather-wind" class="mt-0.5 text-[11px] font-bold text-[#f7f0eb]">--</p></div>
+                        <div><p class="text-[9px] uppercase text-[#9c8a80]">Umidità</p><p id="weather-humidity" class="mt-0.5 text-[11px] font-bold text-[#f7f0eb]">--</p></div>
                     </div>
                 </div>
 
                 <div class="home-datetime min-w-0 p-3 flex flex-col items-center justify-center gap-4 text-center">
                     <div class="flex items-center justify-center gap-2">
-                        <i class="fa-regular fa-calendar text-sm text-[#4D5D53]" aria-hidden="true"></i>
+                        <i class="fa-regular fa-calendar text-sm text-[#526678]" aria-hidden="true"></i>
                         <span id="current-date" class="min-w-0 text-sm font-semibold font-cloud text-[#3D2B1F]">Data</span>
                     </div>
                     <div class="flex items-center justify-center gap-2">
-                        <i class="fa-regular fa-clock text-sm text-[#4D5D53]" aria-hidden="true"></i>
+                        <i class="fa-regular fa-clock text-sm text-[#526678]" aria-hidden="true"></i>
                         <span id="current-time" class="font-mono text-lg font-semibold text-[#3D2B1F]">00:00:00</span>
                     </div>
                 </div>
             </div>
 
             <div class="home-tools-grid grid grid-cols-2 gap-2.5">
-                <section class="cozy-card home-tool-card min-w-0 rounded-xl p-2.5 space-y-2">
-                    <div class="flex items-center justify-center">
-                        <h2 class="font-cloud font-bold text-xs text-[#f3d5b5]">Allenamento</h2>
-                    </div>
-                    <button type="button" onclick="switchTab('gym')" aria-label="Apri il programma di allenamento" class="home-meal-plan-button flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-lg border">
-                        <i class="fa-solid fa-dumbbell text-base"></i>
-                    </button>
-                </section>
-
-                <section class="cozy-card home-tool-card min-w-0 rounded-xl p-2.5 space-y-2">
-                    <div class="flex items-center justify-center">
-                        <h2 class="font-cloud font-bold text-xs text-[#f3d5b5]">Peso</h2>
-                    </div>
-                    <button type="button" onclick="switchTab('peso')" aria-label="Apri lo storico del peso" class="home-meal-plan-button flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-lg border">
-                        <i class="fa-solid fa-weight-scale text-base"></i>
-                    </button>
-                </section>
-
                 <section class="cozy-card home-tool-card home-tasks-card col-span-2 min-w-0 w-full rounded-xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex min-w-0 items-center gap-1.5">
-                            <span class="home-tool-icon w-8 h-8 shrink-0 rounded-lg bg-[#b5c99a]/15 text-[#b5c99a] flex items-center justify-center text-sm"><i class="fa-solid fa-list-check"></i></span>
-                            <h2 class="font-cloud font-bold text-sm text-[#f3d5b5]">Obiettivi giornalieri 🌿</h2>
+                            <span class="home-tool-icon w-8 h-8 shrink-0 rounded-lg bg-[#d6e0e7]/15 text-[#d6e0e7] flex items-center justify-center text-sm"><i class="fa-solid fa-list-check"></i></span>
+                            <h2 class="font-cloud font-bold text-sm text-[#f3d5b5]">Obiettivi giornalieri 🎁</h2>
                         </div>
                         <span id="home-task-count" class="shrink-0 text-[11px] text-[#c7b3a6]">0/0</span>
                     </div>
@@ -2704,45 +2979,82 @@
                     </div>
                     <form onsubmit="addHomeTask(event)" class="flex gap-2">
                         <input id="home-task-input" type="text" maxlength="100" required placeholder="Un piccolo passo..." class="min-w-0 flex-1 p-2 cozy-input rounded-lg text-sm text-[#f7f0eb] focus:outline-none placeholder-[#9c8a80]">
-                        <button type="submit" aria-label="Aggiungi promemoria" class="w-9 shrink-0 rounded-lg bg-[#b5c99a] text-[#1c1817] active:scale-95"><i class="fa-solid fa-plus text-sm"></i></button>
+                        <button type="submit" aria-label="Aggiungi promemoria" class="w-9 shrink-0 rounded-lg bg-[#d6e0e7] text-[#1c1817] active:scale-95"><i class="fa-solid fa-plus text-sm"></i></button>
                     </form>
                     <p id="home-task-status" role="status" class="hidden text-xs text-[#e8c2ca]"></p>
                     <div id="home-task-list" class="space-y-1.5"></div>
                 </section>
             </div>
 
-            <section class="space-y-2">
+            <section class="home-space-section space-y-2">
                 <div class="home-space-title-row flex items-center justify-center gap-2 px-1">
                     <h2 class="home-space-heading font-cloud text-sm font-bold tracking-wide text-[#f3d5b5]">Apri il tuo spazio</h2>
                 </div>
-                <div class="mt-2 grid grid-cols-2 gap-1.5">
-                    <button type="button" onclick="switchTab('alimentazione')" class="cozy-card flex flex-col items-center justify-center rounded-lg p-2 text-center transition-transform active:scale-95">
-                        <i class="fa-solid fa-calendar-week text-sm text-[#b5c99a]"></i><span class="block mt-1 text-[10px] font-cloud font-bold text-[#f7f0eb]">Alimentazione</span>
+                <div class="home-space-grid mt-2 grid grid-cols-2 gap-3">
+                    <button type="button" onclick="switchTab('gym')" aria-label="Apri il programma di allenamento" class="home-space-button cozy-card flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl p-3 text-center">
+                        <span class="home-space-icon home-space-icon--training"><i class="fa-solid fa-dumbbell text-base" aria-hidden="true"></i></span>
+                        <span class="text-[11px] font-cloud font-bold">Allenamento</span>
                     </button>
-                    <button type="button" onclick="switchTab('ricette')" class="cozy-card flex flex-col items-center justify-center rounded-lg p-2 text-center transition-transform active:scale-95">
-                        <i class="fa-solid fa-utensils text-sm text-[#f3d5b5]"></i><span class="block mt-1 text-[10px] font-cloud font-bold text-[#f7f0eb]">Ricette</span>
+                    <button type="button" onclick="switchTab('peso')" aria-label="Apri lo storico del peso" class="home-space-button cozy-card flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl p-3 text-center">
+                        <span class="home-space-icon home-space-icon--weight"><i class="fa-solid fa-weight-scale text-base" aria-hidden="true"></i></span>
+                        <span class="text-[11px] font-cloud font-bold">Peso</span>
+                    </button>
+                    <button type="button" onclick="switchTab('alimentazione')" class="home-space-button cozy-card flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl p-3 text-center">
+                        <span class="home-space-icon home-space-icon--meals"><i class="fa-solid fa-calendar-week text-base" aria-hidden="true"></i></span>
+                        <span class="text-[11px] font-cloud font-bold">Alimentazione</span>
+                    </button>
+                    <button type="button" onclick="switchTab('ricette')" class="home-space-button cozy-card flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl p-3 text-center">
+                        <span class="home-space-icon home-space-icon--recipes"><i class="fa-solid fa-utensils text-base" aria-hidden="true"></i></span>
+                        <span class="text-[11px] font-cloud font-bold">Ricette</span>
                     </button>
                 </div>
             </section>
 
-            <section class="home-backup border-t border-white/15 px-1 py-2.5">
-                <div class="flex items-center justify-between gap-2">
-                    <h2 class="flex items-center gap-1.5 font-cloud text-xs font-bold text-[#f3d5b5]">
-                        <i class="fa-solid fa-cloud-arrow-down text-[10px] text-[#b5c99a]"></i> Backup
+        </section>
+
+        <section id="sec-altro" class="tab-section w-full space-y-4 pt-4 pb-6 hidden">
+            <section class="cozy-card space-y-3 rounded-[2rem] p-4 shadow-xl backdrop-blur-md">
+                <div>
+                    <h1 class="font-cloud text-base font-bold text-[#e8c2ca]">Altre sezioni</h1>
+                    <p class="mt-1 text-xs text-[#c7b3a6]">Apri rapidamente gli strumenti che usi meno spesso.</p>
+                </div>
+                <div class="mx-auto grid w-full max-w-[20rem] grid-cols-2 gap-3">
+                    <button type="button" onclick="switchTab('alimentazione')" class="cozy-card flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl p-3 text-center text-sm font-semibold text-[#f3d5b5]">
+                        <i class="fa-solid fa-calendar-week text-lg" aria-hidden="true"></i> Alimentazione
+                    </button>
+                    <button type="button" onclick="switchTab('ricette')" class="cozy-card flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl p-3 text-center text-sm font-semibold text-[#f3d5b5]">
+                        <i class="fa-solid fa-utensils text-lg" aria-hidden="true"></i> Ricette
+                    </button>
+                    <button type="button" onclick="switchTab('gym')" class="cozy-card flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl p-3 text-center text-sm font-semibold text-[#f3d5b5]">
+                        <i class="fa-solid fa-dumbbell text-lg" aria-hidden="true"></i> Allenamento
+                    </button>
+                    <button type="button" onclick="switchTab('peso')" class="cozy-card flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl p-3 text-center text-sm font-semibold text-[#f3d5b5]">
+                        <i class="fa-solid fa-weight-scale text-lg" aria-hidden="true"></i> Peso
+                    </button>
+                </div>
+            </section>
+
+            <section class="cozy-card space-y-3 rounded-[2rem] p-4 shadow-xl backdrop-blur-md">
+                <div>
+                    <h2 class="flex items-center gap-2 font-cloud text-sm font-bold text-[#e8c2ca]">
+                        <i class="fa-solid fa-cloud-arrow-down text-[#d6e0e7]" aria-hidden="true"></i> Backup e dati
                     </h2>
-                    <div class="flex shrink-0 items-center gap-3">
-                        <button type="button" onclick="exportAppData()" class="text-[11px] font-semibold text-[#d5ddd6] active:opacity-70">
-                            <i class="fa-solid fa-download mr-1 text-[9px]"></i>Scarica
-                        </button>
-                        <label for="backup-import-input" class="cursor-pointer text-[11px] font-semibold text-[#d5ddd6] active:opacity-70">
-                            <i class="fa-solid fa-upload mr-1 text-[9px]"></i>Ripristina
-                        </label>
-                        <input id="backup-import-input" type="file" accept="application/json,.json" onchange="importAppData(event)" class="hidden">
-                    </div>
+                    <p class="mt-2 text-xs leading-relaxed text-[#c7b3a6]">
+                        Il file JSON include note, obiettivi, piani, liste, ricette, foto e impostazioni grafiche, compreso lo sfondo. I backup più vecchi potrebbero non includere le impostazioni grafiche. Il ripristino sostituisce i dati presenti nell’app.
+                    </p>
+                    <p class="text-xs text-[#c7b3a6]">Il file resta sul tuo dispositivo: conservalo in un posto sicuro.</p>
                 </div>
-                <p id="backup-status" role="status" aria-live="polite" class="hidden text-[10px] text-[#e8c2ca]"></p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="exportAppData()" class="min-h-10 rounded-xl bg-[#d6e0e7] px-4 py-2 text-xs font-bold text-[#1c1817] active:scale-95">
+                        <i class="fa-solid fa-download mr-1" aria-hidden="true"></i> Scarica backup
+                    </button>
+                    <label for="backup-import-input" class="flex min-h-10 cursor-pointer items-center rounded-xl border border-[#e2b4bd]/30 bg-[#e2b4bd]/15 px-4 py-2 text-xs font-bold text-[#e8c2ca] active:scale-95">
+                        <i class="fa-solid fa-upload mr-1" aria-hidden="true"></i> Ripristina backup
+                    </label>
+                    <input id="backup-import-input" type="file" accept="application/json,.json" onchange="importAppData(event)" class="hidden">
+                </div>
+                <p id="backup-status" role="status" aria-live="polite" class="hidden text-xs text-[#e8c2ca]"></p>
             </section>
-
         </section>
 
         <!-- PIANO ALIMENTARE -->
@@ -2762,7 +3074,7 @@
                     <div id="meal-plan-sections" class="space-y-3"></div>
                     <form onsubmit="addMealSection(event)" class="flex gap-2 border-t border-[#e2b4bd]/15 pt-3">
                         <input id="meal-plan-section-name" type="text" maxlength="40" placeholder="Nome della nuova sezione" aria-label="Nome della nuova sezione" class="meal-form-input cozy-input min-w-0 flex-1 text-[10px] text-[#f7f0eb] placeholder-[#9c8a80] focus:outline-none">
-                        <button type="submit" class="meal-section-add-button flex shrink-0 items-center justify-center gap-1 rounded-lg bg-[#b5c99a] font-semibold text-[#1c1817] active:scale-95"><i class="fa-solid fa-plus"></i><span>Sezione</span></button>
+                        <button type="submit" class="meal-section-add-button flex shrink-0 items-center justify-center gap-1 rounded-lg bg-[#d6e0e7] font-semibold text-[#1c1817] active:scale-95"><i class="fa-solid fa-plus"></i><span>Sezione</span></button>
                     </form>
                 </div>
             </details>
@@ -2849,7 +3161,7 @@
                         <input id="weight-entry-kg" type="number" min="0.1" max="999.9" step="0.1" inputmode="decimal" required placeholder="Es. 65,5" class="cozy-input box-border w-full min-w-0 max-w-full rounded-xl p-3 text-sm text-[#f7f0eb] placeholder-[#9c8a80] focus:outline-none">
                     </label>
                     <div class="flex gap-2">
-                        <button id="weight-entry-submit" type="submit" class="min-h-11 flex-1 rounded-xl bg-[#b5c99a] px-4 text-xs font-bold text-[#1c1817] active:scale-95">
+                        <button id="weight-entry-submit" type="submit" class="min-h-11 flex-1 rounded-xl bg-[#d6e0e7] px-4 text-xs font-bold text-[#1c1817] active:scale-95">
                             <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> Salva
                         </button>
                         <button id="weight-entry-cancel" type="button" onclick="cancelWeightEdit()" class="hidden min-h-11 rounded-xl bg-[#382d2a] px-3 text-xs font-bold text-[#e8c2ca] active:scale-95">
@@ -2893,30 +3205,42 @@
                     </button>
                 </div>
 
-                <!-- Timeline Scorrevole Unificata Note -->
+                <!-- Calendario e lista dei giorni recenti -->
                 <div class="space-y-1.5">
                     <div class="flex justify-between items-center px-1">
                         <span class="text-[11px] font-cloud font-bold text-[#c4b5ad] uppercase tracking-wider">
-                            <i class="fa-solid fa-calendar-heart mr-1.5 text-[#e2b4bd]"></i> Note Ultimo Mese 🍄
+                            <i class="fa-solid fa-calendar-heart mr-1.5 text-[#e2b4bd]"></i> Sfoglia le note 🕯️
                         </span>
-                        <button onclick="centerDiaryToday()" class="text-[10px] text-[#e8c2ca] bg-[#e2b4bd]/15 px-3 py-1 rounded-full border border-[#e2b4bd]/25 font-semibold active:scale-95 transition-all">
-                            Oggi 🌿
+                        <button id="diary-calendar-toggle" type="button" onclick="toggleDiaryCalendar()" aria-controls="diary-calendar" aria-expanded="false" class="text-[10px] text-[#e8c2ca] bg-[#e2b4bd]/15 px-3 py-1 rounded-full border border-[#e2b4bd]/25 font-semibold active:scale-95 transition-all">
+                            <i class="fa-solid fa-calendar-days mr-1" aria-hidden="true"></i> Calendario
                         </button>
                     </div>
                     
                     <div id="diary-timeline" class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-2 px-1 scroll-smooth">
                         <!-- I giorni vengono inseriti da JS -->
                     </div>
+                    <div id="diary-calendar" class="hidden space-y-2 py-2 px-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <button id="diary-calendar-prev" type="button" onclick="changeDiaryCalendarMonth(-1)" aria-label="Mese precedente" class="rounded-lg border px-3 py-2 text-sm"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                            <div class="flex flex-col items-center">
+                                <h4 id="diary-calendar-month" aria-live="polite" class="text-sm font-cloud font-bold capitalize text-[#f3d5b5]"></h4>
+                                <button id="diary-calendar-today" type="button" onclick="goToTodayInDiaryCalendar()" class="mt-0.5 text-[10px] font-semibold text-[#e8c2ca]">Oggi</button>
+                            </div>
+                            <button id="diary-calendar-next" type="button" onclick="changeDiaryCalendarMonth(1)" aria-label="Mese successivo" class="rounded-lg border px-3 py-2 text-sm"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                        </div>
+                        <div id="diary-calendar-grid" class="grid grid-cols-7 gap-1 text-center" role="grid"></div>
+                    </div>
                 </div>
 
                 <!-- Area Scrittura Nota -->
                 <div class="pt-1">
-                    <textarea id="diary-textarea" rows="4" placeholder="Scrivi i tuoi ricordi, pensieri felici o momenti della giornata... 🌲" class="w-full p-4 cozy-input rounded-2xl text-[#f7f0eb] text-xs focus:outline-none resize-none font-sans leading-relaxed placeholder-[#9c8a80]"></textarea>
+                    <textarea id="diary-textarea" rows="4" oninput="queueDiaryNoteSave()" placeholder="Scrivi i tuoi ricordi, pensieri felici o momenti della giornata... ❄️" class="w-full p-4 cozy-input rounded-2xl text-[#f7f0eb] text-xs focus:outline-none resize-none font-sans leading-relaxed placeholder-[#9c8a80]"></textarea>
+                    <p id="diary-note-status" role="status" aria-live="polite" class="hidden mt-1 text-[10px] text-[#9c8a80]"></p>
                 </div>
 
                 <form id="diary-album-form" onsubmit="addDiaryAlbum(event)" class="flex gap-2 border-t border-[#e2b4bd]/15 pt-4">
                     <input id="diary-album-name" type="text" maxlength="40" required placeholder="Nome del nuovo album" aria-label="Nome del nuovo album" class="cozy-input min-w-0 flex-1 rounded-xl p-3 text-xs text-[#3D2B1F] placeholder-[#696969] focus:outline-none">
-                    <button type="submit" class="shrink-0 rounded-full border border-[#AEB9B0] bg-[#D5DDD6] px-4 py-2 text-xs font-semibold text-[#3D2B1F] active:scale-95">
+                    <button type="submit" class="shrink-0 rounded-full border border-[#B7B7B9] bg-[#D6D6D8] px-4 py-2 text-xs font-semibold text-[#3D2B1F] active:scale-95">
                         <i class="fa-solid fa-plus mr-1.5" aria-hidden="true"></i> Crea album
                     </button>
                 </form>
@@ -2969,7 +3293,7 @@
                     </div>
 
                     <div class="flex items-center justify-between px-1 text-[10px] text-[#c7b3a6]">
-                        <span><i class="fa-regular fa-square-check mr-1 text-[#b5c99a]"></i><span id="gym-completed-count">0</span> allenamenti</span>
+                        <span><i class="fa-regular fa-square-check mr-1 text-[#d6e0e7]"></i><span id="gym-completed-count">0</span> allenamenti</span>
                         <button onclick="goToCurrentGymMonth()" class="text-[#e8c2ca] font-bold active:scale-95 transition-transform">Oggi</button>
                     </div>
                 </div>
@@ -3002,7 +3326,7 @@
                 </div>
                 <form id="recipe-category-form" onsubmit="addRecipeCategory(event)" class="hidden flex gap-2">
                     <input id="recipe-category-name" type="text" maxlength="40" required placeholder="Nome della sezione" class="flex-grow min-w-0 p-3 cozy-input rounded-xl text-[#f7f0eb] text-xs focus:outline-none placeholder-[#9c8a80]">
-                    <button type="submit" aria-label="Salva sezione" class="bg-[#b5c99a] text-[#1c1817] w-11 rounded-xl active:scale-95"><i class="fa-solid fa-check"></i></button>
+                    <button type="submit" aria-label="Salva sezione" class="bg-[#d6e0e7] text-[#1c1817] w-11 rounded-xl active:scale-95"><i class="fa-solid fa-check"></i></button>
                     <button type="button" onclick="cancelRecipeCategoryForm()" aria-label="Annulla aggiunta categoria" title="Annulla" class="bg-[#382d2a] text-[#e8c2ca] w-11 rounded-xl active:scale-95"><i class="fa-solid fa-xmark"></i></button>
                 </form>
                 <p id="recipe-status" role="status" class="hidden text-xs text-[#e0a98b]"></p>
@@ -3014,8 +3338,8 @@
         <section id="sec-casa" class="tab-section w-full space-y-4 pt-4 hidden">
             <div class="p-5 cozy-card rounded-[2rem] shadow-xl backdrop-blur-md space-y-3">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-[#e2b4bd]/15 pb-3">
-                    <h3 class="text-base font-cloud font-bold text-[#b5c99a] flex items-center">
-                        <i class="fa-solid fa-seedling mr-2"></i> Calendario Spazzatura 🌲
+                    <h3 class="text-base font-cloud font-bold text-[#d6e0e7] flex items-center">
+                        <i class="fa-solid fa-seedling mr-2"></i> Calendario Spazzatura ⛄
                     </h3>
                     <span id="casa-current-date" class="text-xs text-[#e8c2ca] font-semibold bg-[#2b2321]/70 px-3 py-1 rounded-full border border-[#e2b4bd]/20 mt-1 sm:mt-0 font-cloud">
                         --
@@ -3025,7 +3349,7 @@
                 <div class="cozy-row-list space-y-2.5 text-xs">
                     <div class="flex justify-between items-center p-3 bg-[#1c1817]/50 rounded-2xl border border-[#e2b4bd]/10">
                         <div class="flex items-center space-x-2.5">
-                            <span id="date-0" class="w-6 h-6 rounded-full bg-[#b5c99a]/20 text-[#b5c99a] font-bold flex items-center justify-center text-[11px] border border-[#b5c99a]/30">--</span>
+                            <span id="date-0" class="w-6 h-6 rounded-full bg-[#d6e0e7]/20 text-[#d6e0e7] font-bold flex items-center justify-center text-[11px] border border-[#d6e0e7]/30">--</span>
                             <span class="font-semibold text-[#f7f0eb]">Lunedì</span>
                         </div>
                         <div class="flex items-center space-x-1.5">
@@ -3034,7 +3358,7 @@
                     </div>
                     <div class="flex justify-between items-center p-3 bg-[#1c1817]/50 rounded-2xl border border-[#e2b4bd]/10">
                         <div class="flex items-center space-x-2.5">
-                            <span id="date-1" class="w-6 h-6 rounded-full bg-[#b5c99a]/20 text-[#b5c99a] font-bold flex items-center justify-center text-[11px] border border-[#b5c99a]/30">--</span>
+                            <span id="date-1" class="w-6 h-6 rounded-full bg-[#d6e0e7]/20 text-[#d6e0e7] font-bold flex items-center justify-center text-[11px] border border-[#d6e0e7]/30">--</span>
                             <span class="font-semibold text-[#f7f0eb]">Martedì</span>
                         </div>
                         <div class="flex items-center space-x-1.5">
@@ -3044,7 +3368,7 @@
                     </div>
                     <div class="flex justify-between items-center p-3 bg-[#1c1817]/50 rounded-2xl border border-[#e2b4bd]/10">
                         <div class="flex items-center space-x-2.5">
-                            <span id="date-2" class="w-6 h-6 rounded-full bg-[#b5c99a]/20 text-[#b5c99a] font-bold flex items-center justify-center text-[11px] border border-[#b5c99a]/30">--</span>
+                            <span id="date-2" class="w-6 h-6 rounded-full bg-[#d6e0e7]/20 text-[#d6e0e7] font-bold flex items-center justify-center text-[11px] border border-[#d6e0e7]/30">--</span>
                             <span class="font-semibold text-[#f7f0eb]">Mercoledì</span>
                         </div>
                         <div class="flex items-center space-x-1.5">
@@ -3054,14 +3378,14 @@
                     </div>
                     <div class="flex justify-between items-center p-3 bg-[#1c1817]/50 rounded-2xl border border-[#e2b4bd]/10">
                         <div class="flex items-center space-x-2.5">
-                            <span id="date-3" class="w-6 h-6 rounded-full bg-[#b5c99a]/20 text-[#b5c99a] font-bold flex items-center justify-center text-[11px] border border-[#b5c99a]/30">--</span>
+                            <span id="date-3" class="w-6 h-6 rounded-full bg-[#d6e0e7]/20 text-[#d6e0e7] font-bold flex items-center justify-center text-[11px] border border-[#d6e0e7]/30">--</span>
                             <span class="font-semibold text-[#f7f0eb]">Giovedì</span>
                         </div>
                         <div id="thursday-badge-container" class="flex items-center space-x-1.5"></div>
                     </div>
                     <div class="flex justify-between items-center p-3 bg-[#1c1817]/50 rounded-2xl border border-[#e2b4bd]/10">
                         <div class="flex items-center space-x-2.5">
-                            <span id="date-4" class="w-6 h-6 rounded-full bg-[#b5c99a]/20 text-[#b5c99a] font-bold flex items-center justify-center text-[11px] border border-[#b5c99a]/10">--</span>
+                            <span id="date-4" class="w-6 h-6 rounded-full bg-[#d6e0e7]/20 text-[#d6e0e7] font-bold flex items-center justify-center text-[11px] border border-[#d6e0e7]/10">--</span>
                             <span class="font-semibold text-[#f7f0eb]">Venerdì</span>
                         </div>
                         <div class="flex items-center space-x-1.5">
@@ -3071,7 +3395,7 @@
                     </div>
                     <div class="flex justify-between items-center p-3 bg-[#1c1817]/50 rounded-2xl border border-[#e2b4bd]/10">
                         <div class="flex items-center space-x-2.5">
-                            <span id="date-5" class="w-6 h-6 rounded-full bg-[#b5c99a]/20 text-[#b5c99a] font-bold flex items-center justify-center text-[11px] border border-[#b5c99a]/30">--</span>
+                            <span id="date-5" class="w-6 h-6 rounded-full bg-[#d6e0e7]/20 text-[#d6e0e7] font-bold flex items-center justify-center text-[11px] border border-[#d6e0e7]/30">--</span>
                             <span class="font-semibold text-[#f7f0eb]">Sabato</span>
                         </div>
                         <div class="flex items-center space-x-1.5">
@@ -3083,7 +3407,7 @@
                             <span id="date-6" class="w-6 h-6 rounded-full bg-[#2b2321] text-[#9c8a80] font-bold flex items-center justify-center text-[11px] border border-[#e2b4bd]/10">--</span>
                             <span class="font-semibold text-[#9c8a80]">Domenica</span>
                         </div>
-                        <span class="text-[#9c8a80] italic px-2 py-0.5">Relax 🌙</span>
+                        <span class="text-[#9c8a80] italic px-2 py-0.5">Relax ☕</span>
                     </div>
                 </div>
             </div>
@@ -3120,7 +3444,7 @@
                     </h3>
                     <form onsubmit="addShoppingSection(event)" class="mb-3 flex gap-2">
                         <input id="shopping-section-name-input" type="text" maxlength="40" required placeholder="Nuova sezione (es. Spuntini)" class="min-w-0 flex-1 p-3 cozy-input rounded-2xl text-[#f7f0eb] text-xs focus:outline-none placeholder-[#9c8a80]">
-                        <button type="submit" class="shrink-0 rounded-2xl bg-[#b5c99a] px-4 py-3 text-xs font-bold text-[#1c1817] active:scale-95">
+                        <button type="submit" class="shrink-0 rounded-2xl bg-[#d6e0e7] px-4 py-3 text-xs font-bold text-[#1c1817] active:scale-95">
                             <i class="fa-solid fa-plus mr-1"></i> Sezione
                         </button>
                     </form>
@@ -3144,7 +3468,7 @@
                     <h3 class="flex items-center text-xs font-bold uppercase tracking-wider text-[#55483d] font-cloud sm:text-sm">
                         <i class="fa-regular fa-clock mr-2 rounded-full border border-[#796958]/25 bg-[#796958]/10 p-1.5 text-xs"></i> Orario settimanale
                     </h3>
-                    <span id="uni-schedule-status" class="text-[10px] text-[#536b46]" aria-live="polite"></span>
+                    <span id="uni-schedule-status" class="text-[10px] text-[#526678]" aria-live="polite"></span>
                 </div>
                 <div class="overflow-x-auto rounded-xl [scrollbar-width:thin]" style="-webkit-overflow-scrolling: touch;">
                     <table class="w-full min-w-[720px] border-separate border-spacing-1 text-center text-[10px]">
@@ -3183,8 +3507,8 @@
             <!-- 3° Anno -->
             <details class="group cozy-card rounded-[2rem] shadow-lg overflow-hidden backdrop-blur-md">
                 <summary class="p-4 cursor-pointer flex items-center justify-between select-none list-none transition-colors duration-200 hover:bg-white/5">
-                    <h3 class="text-xs sm:text-sm font-cloud font-bold text-[#b5c99a] uppercase tracking-wider flex items-center">
-                        <i class="fa-solid fa-award mr-2 text-xs bg-[#b5c99a]/20 p-1.5 rounded-full border border-[#b5c99a]/30"></i> 3° Anno
+                    <h3 class="text-xs sm:text-sm font-cloud font-bold text-[#d6e0e7] uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-award mr-2 text-xs bg-[#d6e0e7]/20 p-1.5 rounded-full border border-[#d6e0e7]/30"></i> 3° Anno
                     </h3>
                     <i class="fa-solid fa-chevron-down text-xs text-[#9c8a80] group-open:rotate-180"></i>
                 </summary>
@@ -3236,6 +3560,10 @@
         <button onclick="switchTab('universita')" class="tab-btn flex flex-col items-center text-[#9c8a80] transition-transform duration-200 active:scale-90" id="tab-universita">
             <i class="fa-solid fa-graduation-cap text-xl"></i>
             <span class="text-[10px] mt-1 font-medium font-cloud">Uni</span>
+        </button>
+        <button onclick="switchTab('altro')" class="tab-btn flex flex-col items-center text-[#9c8a80] transition-transform duration-200 active:scale-90" id="tab-altro">
+            <i class="fa-solid fa-ellipsis text-xl"></i>
+            <span class="text-[10px] mt-1 font-medium font-cloud">Altro</span>
         </button>
     </nav>
 

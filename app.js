@@ -1,13 +1,13 @@
 // Determina il saluto in base all'ora corrente
 function getGreeting(hour) {
     if (hour >= 6 && hour < 12) {
-        return "Buongiorno, Marina! 🌲🍄";
+        return "Buongiorno, Marina! 🎄☕";
     } else if (hour >= 12 && hour < 19) {
-        return "Buon pomeriggio, Marina! 🌿";
+        return "Buon pomeriggio, Marina! 🧣";
     } else if (hour >= 19 && hour < 22) {
-        return "Buona sera, Marina! 🌙🍃";
+        return "Buonasera, Marina! 🕯️✨";
     } else {
-        return "Buonanotte, Marina! 🌙🌲";
+        return "Buonanotte, Marina! 🌙❄️";
     }
 }
 
@@ -118,6 +118,9 @@ function renderWeather(temperature, weatherCode, location = 'La tua zona', detai
     locationEl.innerText = location;
     document.getElementById('weather-high-low').innerText = `${formatValue(details.maximum, '°C')} / ${formatValue(details.minimum, '°C')}`;
     document.getElementById('weather-rain').innerText = `${formatValue(details.rainChance, '%')}`;
+    document.getElementById('weather-apparent-temperature').innerText = `Percepita ${formatValue(details.apparentTemperature, '°C')}`;
+    document.getElementById('weather-wind').innerText = `${formatValue(details.windSpeed, ' km/h')}`;
+    document.getElementById('weather-humidity').innerText = `${formatValue(details.humidity, '%')}`;
 }
 
 async function initWeather() {
@@ -130,9 +133,10 @@ async function initWeather() {
         const parameters = new URLSearchParams({
             latitude,
             longitude,
-            current: 'temperature_2m,weather_code',
+            current: 'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code',
             daily: 'temperature_2m_max,temperature_2m_min,precipitation_probability_max',
             forecast_days: '1',
+            wind_speed_unit: 'kmh',
             timezone: 'auto'
         });
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?${parameters}`);
@@ -141,7 +145,10 @@ async function initWeather() {
         renderWeather(data.current.temperature_2m, data.current.weather_code, location, {
             maximum: data.daily.temperature_2m_max[0],
             minimum: data.daily.temperature_2m_min[0],
-            rainChance: data.daily.precipitation_probability_max[0]
+            rainChance: data.daily.precipitation_probability_max[0],
+            apparentTemperature: data.current.apparent_temperature,
+            windSpeed: data.current.wind_speed_10m,
+            humidity: data.current.relative_humidity_2m
         });
     };
 
@@ -171,7 +178,8 @@ function renderWeatherUnavailable() {
     document.getElementById('weather-summary').innerText = 'Meteo non disponibile';
     document.getElementById('weather-icon').innerText = '🌫️';
     document.getElementById('weather-location').innerText = 'Controlla la connessione e riprova.';
-    ['weather-high-low', 'weather-rain']
+    document.getElementById('weather-apparent-temperature').innerText = 'Percepita --°C';
+    ['weather-high-low', 'weather-rain', 'weather-wind', 'weather-humidity']
         .forEach(id => document.getElementById(id).innerText = '--');
 }
 
@@ -199,7 +207,7 @@ function initMoodTracker() {
         if (feedbackEl) feedbackEl.innerText = moodFeedback[mood] || 'Ogni giornata ha il suo ritmo.';
         if (announceSaved && savedMoodLabel) {
             clearTimeout(savedLabelTimeout);
-            savedMoodLabel.innerText = mood ? 'Salvato 🌿' : 'Rimosso';
+            savedMoodLabel.innerText = mood ? 'Salvato ❄️' : 'Rimosso';
             savedMoodLabel.classList.remove('opacity-0');
             savedLabelTimeout = setTimeout(() => savedMoodLabel.classList.add('opacity-0'), 1400);
         }
@@ -233,10 +241,11 @@ function initHomeDashboard() {
     renderHomeTasks();
 }
 
-function showHomeBackgroundStatus(message) {
+function showHomeBackgroundStatus(message, position = 'top') {
     const status = document.getElementById('home-background-status');
     if (!status) return;
     status.textContent = message;
+    status.classList.toggle('is-bottom', Boolean(message) && position === 'bottom');
     status.classList.toggle('hidden', !message);
 }
 
@@ -245,8 +254,51 @@ function toggleHomeBackgroundSettings() {
     const settings = document.getElementById('home-background-settings');
     if (!button || !settings) return;
     const isExpanded = button.getAttribute('aria-expanded') === 'true';
+    if (isExpanded) {
+        hideHomeAccentPresetEditors();
+        setHomeBackgroundPreviewExpanded(false);
+    }
     button.setAttribute('aria-expanded', String(!isExpanded));
     settings.classList.toggle('hidden', isExpanded);
+    if (!isExpanded) resizeHomeBackgroundPositionPreview();
+}
+
+function toggleHomeBackgroundPreviewExpansion() {
+    const settings = document.getElementById('home-background-settings');
+    if (!settings) return;
+    setHomeBackgroundPreviewExpanded(!settings.classList.contains('is-preview-expanded'));
+}
+
+function setHomeBackgroundPreviewExpanded(expanded) {
+    const settings = document.getElementById('home-background-settings');
+    const button = document.getElementById('home-background-preview-toggle');
+    const frame = document.getElementById('home-background-preview-frame');
+    const label = button?.querySelector('span');
+    const icon = button?.querySelector('i');
+    if (!settings || !button || !frame) return;
+
+    settings.classList.toggle('is-preview-expanded', expanded);
+    frame.classList.toggle('hidden', !expanded);
+    button.setAttribute('aria-expanded', String(expanded));
+    if (label) label.textContent = expanded ? 'Riduci anteprima' : 'Espandi anteprima';
+    icon?.classList.toggle('fa-expand', !expanded);
+    icon?.classList.toggle('fa-compress', expanded);
+    resizeHomeBackgroundPositionPreview();
+}
+
+function hideHomeAccentPresetEditors() {
+    document.querySelectorAll('[data-home-accent-preset-editor]').forEach(editor => {
+        editor.classList.remove('is-visible');
+        editor.setAttribute('aria-hidden', 'true');
+    });
+}
+
+function showHomeAccentPresetEditor(index) {
+    hideHomeAccentPresetEditors();
+    const editor = document.querySelector(`[data-home-accent-preset-editor="${index}"]`);
+    if (!editor) return;
+    editor.classList.add('is-visible');
+    editor.setAttribute('aria-hidden', 'false');
 }
 
 function updateHomeBackgroundBlur(event) {
@@ -266,34 +318,360 @@ function updateHomeBackgroundBrightness(event) {
     if (output) output.value = `${brightness}%`;
 }
 
-function updateHomeBackgroundPosition(event) {
-    const position = Number(event.target.value);
-    if (!Number.isFinite(position) || position < 0 || position > 100) return;
-    const axis = event.target.id.endsWith('-x') ? 'x' : 'y';
-    document.getElementById('home-bg')?.style.setProperty(`--home-background-position-${axis}`, `${position}%`);
-    const output = document.getElementById(`home-background-position-${axis}-value`);
-    if (output) output.value = `${position}%`;
+const homeBackgroundPreviewPointers = new WeakMap();
+let homeBackgroundZoomSaveTimer = 0;
+let homeBackgroundImageSource = '';
+let homeBackgroundImageDimensions = null;
+
+function getHomeBackgroundPosition() {
+    const background = document.getElementById('home-bg');
+    const readPosition = axis => {
+        const value = Number.parseFloat(background?.style.getPropertyValue(`--home-background-position-${axis}`));
+        return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 50;
+    };
+    return { x: readPosition('x'), y: readPosition('y') };
 }
 
-async function saveHomeBackgroundSetting(event, key) {
-    const value = Number(event.target.value);
-    if (!Number.isFinite(value)) return;
+function setHomeBackgroundPosition(x, y) {
+    const background = document.getElementById('home-bg');
+    if (!background || !Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 100 || y < 0 || y > 100) return;
+    background.style.setProperty('--home-background-position-x', `${x}%`);
+    background.style.setProperty('--home-background-position-y', `${y}%`);
+    updateHomeBackgroundPositionPreview();
+}
+
+function getHomeBackgroundZoom() {
+    const background = document.getElementById('home-bg');
+    const value = Number.parseFloat(background?.style.getPropertyValue('--home-background-zoom'));
+    return Number.isFinite(value) ? Math.min(3, Math.max(1, value)) : 1;
+}
+
+function setHomeBackgroundZoom(zoom) {
+    const background = document.getElementById('home-bg');
+    if (!background || !Number.isFinite(zoom)) return;
+    const normalized = Math.round(Math.min(3, Math.max(1, zoom)) * 100) / 100;
+    background.style.setProperty('--home-background-zoom', String(normalized));
+    updateHomeBackgroundPositionPreview();
+}
+
+function updateHomeBackgroundPositionPreview() {
+    const preview = document.getElementById('home-background-position-preview');
+    const previewImage = document.getElementById('home-background-position-preview-image');
+    const background = document.getElementById('home-bg');
+    if (!preview || !previewImage || !background) return;
+
+    const image = getComputedStyle(background, '::before').backgroundImage;
+    previewImage.style.backgroundImage = image;
+    loadHomeBackgroundImageDimensions(image);
+    const position = getHomeBackgroundPosition();
+    const zoom = getHomeBackgroundZoom();
+    previewImage.style.setProperty('--home-background-zoom', String(zoom));
+    const hasImage = image !== 'none';
+    const previewBounds = preview.getBoundingClientRect();
+    const previewTravel = hasImage ? getHomeBackgroundPositionTravel(previewBounds, zoom) : { x: 0, y: 0 };
+    previewImage.style.setProperty('--home-background-pan-x', `${(50 - position.x) / 100 * previewTravel.x}px`);
+    previewImage.style.setProperty('--home-background-pan-y', `${(50 - position.y) / 100 * previewTravel.y}px`);
+    const backgroundBounds = background.getBoundingClientRect();
+    const backgroundTravel = hasImage ? getHomeBackgroundPositionTravel(backgroundBounds, zoom) : { x: 0, y: 0 };
+    background.style.setProperty('--home-background-pan-x', `${(50 - position.x) / 100 * backgroundTravel.x}px`);
+    background.style.setProperty('--home-background-pan-y', `${(50 - position.y) / 100 * backgroundTravel.y}px`);
+    document.getElementById('home-background-position-placeholder')?.classList.toggle('hidden', image !== 'none');
+}
+
+function loadHomeBackgroundImageDimensions(image) {
+    const match = /^url\(["']?(.*?)["']?\)$/.exec(image);
+    const source = match?.[1];
+    if (!source) {
+        homeBackgroundImageSource = '';
+        homeBackgroundImageDimensions = null;
+        return;
+    }
+    if (source === homeBackgroundImageSource) return;
+
+    homeBackgroundImageSource = source;
+    homeBackgroundImageDimensions = null;
+    const imageElement = new Image();
+    imageElement.onload = () => {
+        if (homeBackgroundImageSource === source) {
+            homeBackgroundImageDimensions = { width: imageElement.naturalWidth, height: imageElement.naturalHeight };
+            updateHomeBackgroundPositionPreview();
+        }
+    };
+    imageElement.onerror = () => {
+        if (homeBackgroundImageSource === source) homeBackgroundImageDimensions = null;
+    };
+    imageElement.src = source;
+}
+
+function getHomeBackgroundPositionTravel(bounds, zoom = getHomeBackgroundZoom()) {
+    const dimensions = homeBackgroundImageDimensions;
+    if (!dimensions?.width || !dimensions.height) return { x: bounds.width, y: bounds.height };
+
+    const scale = Math.min(bounds.width / dimensions.width, bounds.height / dimensions.height) * zoom;
+    const width = dimensions.width * scale - bounds.width;
+    const height = dimensions.height * scale - bounds.height;
+    return { x: Math.max(0, width), y: Math.max(0, height) };
+}
+
+function resizeHomeBackgroundPositionPreview() {
+    const frame = document.getElementById('home-background-preview-frame');
+    const container = frame?.parentElement;
+    if (!frame || !container || !container.clientWidth) return;
+
+    const backgroundBounds = document.getElementById('home-bg')?.getBoundingClientRect();
+    const screenAspectRatio = backgroundBounds?.width && backgroundBounds.height
+        ? backgroundBounds.width / backgroundBounds.height
+        : 9 / 19.5;
+    const frameStyle = getComputedStyle(frame);
+    const frameHorizontalInset = parseFloat(frameStyle.borderLeftWidth) + parseFloat(frameStyle.borderRightWidth) + 6;
+    const frameVerticalInset = parseFloat(frameStyle.borderTopWidth) + parseFloat(frameStyle.borderBottomWidth) + 6;
+    const expanded = document.getElementById('home-background-settings')?.classList.contains('is-preview-expanded');
+    const maxHeight = Math.min(window.innerHeight * (expanded ? 0.58 : 0.3), expanded ? 460 : 220);
+    const contentHeight = Math.min(maxHeight - frameVerticalInset, (container.clientWidth - frameHorizontalInset) / screenAspectRatio);
+    const contentWidth = contentHeight * screenAspectRatio;
+    frame.style.width = `${contentWidth + frameHorizontalInset}px`;
+    frame.style.height = `${contentHeight + frameVerticalInset}px`;
+    updateHomeBackgroundPositionPreview();
+}
+
+function startHomeBackgroundPositionDrag(event) {
+    const preview = event.currentTarget;
+    const background = document.getElementById('home-bg');
+    if (!background || getComputedStyle(background, '::before').backgroundImage === 'none') return;
+    if (event.button !== undefined && event.button !== 0) return;
+
+    const pointers = homeBackgroundPreviewPointers.get(preview) || new Map();
+    if (pointers.size >= 2) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    homeBackgroundPreviewPointers.set(preview, pointers);
+    preview.setPointerCapture(event.pointerId);
+
+    if (pointers.size === 1) {
+        const position = getHomeBackgroundPosition();
+        preview.dataset.gesturePositionX = String(position.x);
+        preview.dataset.gesturePositionY = String(position.y);
+        preview.dataset.gestureZoom = String(getHomeBackgroundZoom());
+        preview.dataset.dragStartX = String(event.clientX);
+        preview.dataset.dragStartY = String(event.clientY);
+        preview.dataset.dragPositionX = String(position.x);
+        preview.dataset.dragPositionY = String(position.y);
+        preview.classList.add('is-dragging');
+    } else {
+        const [first, second] = Array.from(pointers.values());
+        preview.dataset.pinchStartDistance = String(Math.hypot(second.x - first.x, second.y - first.y));
+        preview.dataset.pinchStartZoom = String(getHomeBackgroundZoom());
+        preview.classList.remove('is-dragging');
+    }
+
+    event.preventDefault();
+}
+
+function moveHomeBackgroundPositionDrag(event) {
+    const preview = event.currentTarget;
+    const pointers = homeBackgroundPreviewPointers.get(preview);
+    if (!pointers?.has(event.pointerId) || !preview.hasPointerCapture(event.pointerId)) return;
+
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size >= 2) {
+        const [first, second] = Array.from(pointers.values());
+        const startDistance = Number(preview.dataset.pinchStartDistance);
+        const startZoom = Number(preview.dataset.pinchStartZoom);
+        if (startDistance > 0 && Number.isFinite(startZoom)) {
+            const zoomRatio = Math.hypot(second.x - first.x, second.y - first.y) / startDistance;
+            setHomeBackgroundZoom(startZoom * zoomRatio);
+        }
+        event.preventDefault();
+        return;
+    }
+    if (!preview.classList.contains('is-dragging')) return;
+
+    const bounds = preview.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const previewTravel = getHomeBackgroundPositionTravel(bounds);
+    const deltaX = previewTravel.x ? (event.clientX - Number(preview.dataset.dragStartX)) / previewTravel.x * 100 : 0;
+    const deltaY = previewTravel.y ? (event.clientY - Number(preview.dataset.dragStartY)) / previewTravel.y * 100 : 0;
+    const x = Math.round(Math.min(100, Math.max(0, Number(preview.dataset.dragPositionX) - deltaX)) * 100) / 100;
+    const y = Math.round(Math.min(100, Math.max(0, Number(preview.dataset.dragPositionY) - deltaY)) * 100) / 100;
+    setHomeBackgroundPosition(x, y);
+}
+
+function finishHomeBackgroundPositionDrag(event) {
+    const preview = event.currentTarget;
+    const pointers = homeBackgroundPreviewPointers.get(preview);
+    if (!pointers?.has(event.pointerId)) return;
+    pointers.delete(event.pointerId);
+    if (preview.hasPointerCapture(event.pointerId)) preview.releasePointerCapture(event.pointerId);
+
+    if (pointers.size === 1) {
+        const [[, pointer]] = pointers.entries();
+        const position = getHomeBackgroundPosition();
+        preview.dataset.dragStartX = String(pointer.x);
+        preview.dataset.dragStartY = String(pointer.y);
+        preview.dataset.dragPositionX = String(position.x);
+        preview.dataset.dragPositionY = String(position.y);
+        preview.classList.add('is-dragging');
+        return;
+    }
+    if (pointers.size > 1) return;
+
+    preview.classList.remove('is-dragging');
+    const position = getHomeBackgroundPosition();
+    const zoom = getHomeBackgroundZoom();
+    const entries = [];
+    if (String(position.x) !== preview.dataset.gesturePositionX) entries.push(['home-background-position-x', position.x]);
+    if (String(position.y) !== preview.dataset.gesturePositionY) entries.push(['home-background-position-y', position.y]);
+    if (Math.abs(zoom - Number(preview.dataset.gestureZoom)) >= 0.01) entries.push(['home-background-zoom', zoom]);
+    if (entries.length) saveHomeBackgroundPreferences(entries);
+}
+
+function scheduleHomeBackgroundZoomSave() {
+    window.clearTimeout(homeBackgroundZoomSaveTimer);
+    homeBackgroundZoomSaveTimer = window.setTimeout(() => {
+        homeBackgroundZoomSaveTimer = 0;
+        saveHomeBackgroundPreferences([['home-background-zoom', getHomeBackgroundZoom()]]);
+    }, 250);
+}
+
+function zoomHomeBackgroundPositionPreview(event) {
+    const background = document.getElementById('home-bg');
+    if (!background || getComputedStyle(background, '::before').backgroundImage === 'none') return;
+
+    event.preventDefault();
+    const currentZoom = getHomeBackgroundZoom();
+    const nextZoom = Math.round(Math.min(3, Math.max(1, currentZoom * Math.exp(-event.deltaY * 0.001))) * 100) / 100;
+    if (nextZoom === currentZoom) return;
+    setHomeBackgroundZoom(nextZoom);
+    scheduleHomeBackgroundZoomSave();
+}
+
+function initHomeBackgroundPositionPreview() {
+    const preview = document.getElementById('home-background-position-preview');
+    if (preview) {
+        preview.addEventListener('pointerdown', startHomeBackgroundPositionDrag);
+        preview.addEventListener('pointermove', moveHomeBackgroundPositionDrag);
+        preview.addEventListener('pointerup', finishHomeBackgroundPositionDrag);
+        preview.addEventListener('pointercancel', finishHomeBackgroundPositionDrag);
+        preview.addEventListener('wheel', zoomHomeBackgroundPositionPreview, { passive: false });
+    }
+    document.getElementById('home-background-preview-toggle')?.addEventListener('click', toggleHomeBackgroundPreviewExpansion);
+    resizeHomeBackgroundPositionPreview();
+    window.addEventListener('resize', resizeHomeBackgroundPositionPreview);
+}
+
+function updateHomeAccentColor(event) {
+    const color = event.target.value;
+    const match = /^#([0-9a-f]{6})$/i.exec(color);
+    if (!match) {
+        showHomeBackgroundStatus('Seleziona un colore valido per gli accenti.');
+        return;
+    }
+
+    const channels = match[1].match(/.{2}/g).map(channel => parseInt(channel, 16));
+    const root = document.documentElement;
+    const softChannels = channels.map(channel => Math.round(channel * 0.18 + 255 * 0.82));
+    const luminance = (channels[0] * 299 + channels[1] * 587 + channels[2] * 114) / 1000;
+    root.style.setProperty('--theme-accent', color);
+    root.style.setProperty('--theme-accent-rgb', channels.join(', '));
+    root.style.setProperty('--theme-accent-soft', `rgb(${softChannels.join(', ')})`);
+    root.style.setProperty('--theme-accent-contrast', luminance > 155 ? '#1c1817' : '#F0F0EB');
+    const colorValue = document.getElementById('home-accent-color-value');
+    if (colorValue) colorValue.textContent = color.toUpperCase();
+    document.querySelectorAll('[data-home-accent-preset]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.homeAccentPreset.toLowerCase() === color.toLowerCase()));
+    });
+}
+
+function setHomeAccentColor(color) {
+    const input = document.getElementById('home-accent-color');
+    if (!input || !/^#[0-9a-f]{6}$/i.test(color)) return;
+    hideHomeAccentPresetEditors();
+    input.value = color;
+    updateHomeAccentColor({ target: input });
+    saveHomeBackgroundSetting({ target: input }, 'home-accent-color');
+}
+
+function updateHomeAccentPreset(event, index) {
+    const color = event.target.value;
+    if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+
+    const presetButton = document.querySelector(`[data-home-accent-preset-index="${index}"]`);
+    if (!presetButton) return;
+
+    const previousColor = presetButton.dataset.homeAccentPreset;
+    presetButton.dataset.homeAccentPreset = color;
+    const swatch = presetButton.querySelector('[data-home-accent-swatch]');
+    if (swatch) swatch.style.backgroundColor = color;
+
+    const entries = [[`home-accent-preset-${index}`, color]];
+    const accentInput = document.getElementById('home-accent-color');
+    if (accentInput && accentInput.value.toLowerCase() === previousColor.toLowerCase()) {
+        accentInput.value = color;
+        updateHomeAccentColor({ target: accentInput });
+        entries.push(['home-accent-color', color]);
+    }
+    hideHomeAccentPresetEditors();
+    saveHomeBackgroundPreferences(entries);
+}
+
+async function saveHomeBackgroundPreferences(entries) {
     let database;
     try {
         database = await openHomeBackgroundDatabase();
         await new Promise((resolve, reject) => {
             const transaction = database.transaction('preferences', 'readwrite');
-            transaction.objectStore('preferences').put(value, key);
+            const store = transaction.objectStore('preferences');
+            entries.forEach(([key, value]) => store.put(value, key));
             transaction.oncomplete = resolve;
             transaction.onerror = () => reject(new Error('Non c’è spazio disponibile per salvare le impostazioni dello sfondo.'));
             transaction.onabort = () => reject(new Error('Non è stato possibile salvare le impostazioni dello sfondo.'));
         });
         showHomeBackgroundStatus('');
+        return true;
     } catch (error) {
         showHomeBackgroundStatus(error.message || 'Non è stato possibile salvare le impostazioni dello sfondo.');
+        return false;
     } finally {
         database?.close();
     }
+}
+
+async function saveHomeBackgroundSetting(event, key) {
+    const isColor = event.target.type === 'color';
+    const value = isColor ? event.target.value : Number(event.target.value);
+    if (isColor ? !/^#[0-9a-f]{6}$/i.test(value) : !Number.isFinite(value)) return false;
+    return saveHomeBackgroundPreferences([[key, value]]);
+}
+
+async function resetHomeAppearanceSettings() {
+    const defaults = [
+        ['home-accent-color', '#526678'],
+        ['home-background-blur', 2],
+        ['home-background-brightness', 100],
+        ['home-background-position-x', 50],
+        ['home-background-position-y', 50],
+        ['home-background-zoom', 1]
+    ];
+    if (!await saveHomeBackgroundPreferences(defaults)) return;
+
+    const colorInput = document.getElementById('home-accent-color');
+    if (colorInput) {
+        colorInput.value = '#526678';
+        updateHomeAccentColor({ target: colorInput });
+    }
+
+    const controls = [
+        ['home-background-blur', '2', updateHomeBackgroundBlur],
+        ['home-background-brightness', '100', updateHomeBackgroundBrightness]
+    ];
+    controls.forEach(([id, value, update]) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.value = value;
+        update({ target: input });
+    });
+    setHomeBackgroundPosition(50, 50);
+    setHomeBackgroundZoom(1);
+    showHomeBackgroundStatus('Regolazioni ripristinate', 'bottom');
 }
 
 function openHomeBackgroundDatabase() {
@@ -324,10 +702,17 @@ async function loadHomeBackground() {
             const store = transaction.objectStore('preferences');
             const keys = [
                 'home-background',
+                'home-accent-color',
+                'home-background-tint',
+                'home-accent-preset-0',
+                'home-accent-preset-1',
+                'home-accent-preset-2',
+                'home-accent-preset-3',
                 'home-background-blur',
                 'home-background-brightness',
                 'home-background-position-x',
-                'home-background-position-y'
+                'home-background-position-y',
+                'home-background-zoom'
             ];
             const result = {};
             let completedRequests = 0;
@@ -345,11 +730,25 @@ async function loadHomeBackground() {
         if (typeof preferences['home-background'] === 'string') {
             document.getElementById('home-bg')?.style.setProperty('--home-background-image', `url("${preferences['home-background']}")`);
         }
+        document.querySelectorAll('[data-home-accent-preset-index]').forEach(presetButton => {
+            const index = presetButton.dataset.homeAccentPresetIndex;
+            const color = preferences[`home-accent-preset-${index}`];
+            if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color)) return;
+            presetButton.dataset.homeAccentPreset = color;
+            const swatch = presetButton.querySelector('[data-home-accent-swatch]');
+            if (swatch) swatch.style.backgroundColor = color;
+            const colorInput = document.getElementById(`home-accent-preset-color-${index}`);
+            if (colorInput) colorInput.value = color;
+        });
+        const accentInput = document.getElementById('home-accent-color');
+        const savedAccentColor = preferences['home-accent-color'] || preferences['home-background-tint'];
+        if (accentInput && typeof savedAccentColor === 'string' && /^#[0-9a-f]{6}$/i.test(savedAccentColor)) {
+            accentInput.value = savedAccentColor;
+        }
+        if (accentInput) updateHomeAccentColor({ target: accentInput });
         const settings = [
             { key: 'home-background-blur', min: 0, max: 20, update: updateHomeBackgroundBlur },
-            { key: 'home-background-brightness', min: 50, max: 150, update: updateHomeBackgroundBrightness },
-            { key: 'home-background-position-x', min: 0, max: 100, update: updateHomeBackgroundPosition },
-            { key: 'home-background-position-y', min: 0, max: 100, update: updateHomeBackgroundPosition }
+            { key: 'home-background-brightness', min: 50, max: 150, update: updateHomeBackgroundBrightness }
         ];
         settings.forEach(({ key, min, max, update }) => {
             const value = preferences[key];
@@ -359,6 +758,14 @@ async function loadHomeBackground() {
                 update({ target: slider });
             }
         });
+        const positionX = preferences['home-background-position-x'];
+        const positionY = preferences['home-background-position-y'];
+        setHomeBackgroundPosition(
+            Number.isFinite(positionX) && positionX >= 0 && positionX <= 100 ? positionX : 50,
+            Number.isFinite(positionY) && positionY >= 0 && positionY <= 100 ? positionY : 50
+        );
+        const zoom = preferences['home-background-zoom'];
+        setHomeBackgroundZoom(Number.isFinite(zoom) && zoom >= 1 && zoom <= 3 ? zoom : 1);
     } catch (error) {
         showHomeBackgroundStatus(error.message || 'Impossibile caricare lo sfondo salvato.');
     } finally {
@@ -381,12 +788,19 @@ async function handleHomeBackgroundChange(event) {
         database = await openHomeBackgroundDatabase();
         await new Promise((resolve, reject) => {
             const transaction = database.transaction('preferences', 'readwrite');
-            transaction.objectStore('preferences').put(image, 'home-background');
+            const store = transaction.objectStore('preferences');
+            store.put(image, 'home-background');
+            store.put(50, 'home-background-position-x');
+            store.put(50, 'home-background-position-y');
+            store.put(1, 'home-background-zoom');
             transaction.oncomplete = resolve;
             transaction.onerror = () => reject(new Error('Non c’è spazio disponibile per salvare lo sfondo.'));
             transaction.onabort = () => reject(new Error('Non è stato possibile salvare lo sfondo.'));
         });
         document.getElementById('home-bg')?.style.setProperty('--home-background-image', `url("${image}")`);
+        setHomeBackgroundPosition(50, 50);
+        setHomeBackgroundZoom(1);
+        updateHomeBackgroundPositionPreview();
     } catch (error) {
         showHomeBackgroundStatus(error.message || 'Non è stato possibile cambiare lo sfondo.');
     } finally {
@@ -642,7 +1056,7 @@ function renderWeightChart(entries) {
     chart.append(createWeightChartElement('polyline', {
         points: points.join(' '),
         fill: 'none',
-        stroke: '#8fa58a',
+        stroke: '#92949A',
         'stroke-width': 4,
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round'
@@ -859,7 +1273,7 @@ function initWorkoutPlanner() {
 
             const expandButton = document.createElement('button');
             expandButton.type = 'button';
-            expandButton.className = 'workout-expand-button flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#4D5D53] transition-colors hover:bg-[#4D5D53]/10 active:scale-95';
+            expandButton.className = 'workout-expand-button flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#526678] transition-colors hover:bg-[#526678]/10 active:scale-95';
             expandButton.setAttribute('aria-label', `Ingrandisci ${day}`);
             expandButton.title = `Ingrandisci ${day}`;
             expandButton.innerHTML = '<i class="fa-solid fa-up-right-and-down-left-from-center text-[10px]" aria-hidden="true"></i>';
@@ -1221,7 +1635,7 @@ function renderMealSections() {
         content.className = 'flex min-w-0 flex-1 items-baseline gap-2';
 
         const marker = document.createElement('span');
-        marker.className = 'h-1.5 w-1.5 shrink-0 rounded-full bg-[#758b5f]';
+        marker.className = 'h-1.5 w-1.5 shrink-0 rounded-full bg-[#66686d]';
         marker.setAttribute('aria-hidden', 'true');
 
         const text = document.createElement('span');
@@ -1254,7 +1668,7 @@ function renderMealSections() {
         const addButton = document.createElement('button');
         addButton.type = 'submit';
         addButton.setAttribute('aria-label', `Aggiungi opzione a ${section.name}`);
-        addButton.className = 'meal-option-add-button flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#b5c99a] text-[10px] text-[#1c1817] active:scale-95';
+        addButton.className = 'meal-option-add-button flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#d6e0e7] text-[10px] text-[#1c1817] active:scale-95';
         addButton.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i>';
         form.append(input, addButton);
         block.append(form);
@@ -1387,14 +1801,59 @@ function showBackupStatus(message) {
     status.classList.toggle('hidden', !message);
 }
 
+async function readHomeBackgroundPreferences() {
+    let database;
+    try {
+        database = await openHomeBackgroundDatabase();
+        return await new Promise((resolve, reject) => {
+            const transaction = database.transaction('preferences', 'readonly');
+            const request = transaction.objectStore('preferences').openCursor();
+            const entries = [];
+
+            request.onsuccess = () => {
+                const cursor = request.result;
+                if (!cursor) return;
+                entries.push([cursor.key, cursor.value]);
+                cursor.continue();
+            };
+            request.onerror = () => reject(new Error('Impossibile leggere le impostazioni grafiche per il backup.'));
+            transaction.oncomplete = () => resolve(entries);
+            transaction.onerror = () => reject(new Error('Impossibile leggere le impostazioni grafiche per il backup.'));
+            transaction.onabort = () => reject(new Error('Impossibile leggere le impostazioni grafiche per il backup.'));
+        });
+    } finally {
+        database?.close();
+    }
+}
+
+async function writeHomeBackgroundPreferences(entries) {
+    let database;
+    try {
+        database = await openHomeBackgroundDatabase();
+        await new Promise((resolve, reject) => {
+            const transaction = database.transaction('preferences', 'readwrite');
+            const store = transaction.objectStore('preferences');
+            store.clear();
+            entries.forEach(([key, value]) => store.put(value, key));
+            transaction.oncomplete = resolve;
+            transaction.onerror = () => reject(new Error('Impossibile ripristinare le impostazioni grafiche.'));
+            transaction.onabort = () => reject(new Error('Impossibile ripristinare le impostazioni grafiche.'));
+        });
+    } finally {
+        database?.close();
+    }
+}
+
 async function exportAppData() {
     try {
+        const backgroundPreferences = await readHomeBackgroundPreferences();
         const localStorageData = Object.keys(localStorage).map(key => [key, localStorage.getItem(key)]);
         const backup = {
             format: 'lifehub-backup',
-            version: 1,
+            version: 2,
             createdAt: new Date().toISOString(),
-            localStorage: localStorageData
+            localStorage: localStorageData,
+            backgroundPreferences
         };
         const blob = new Blob([JSON.stringify(backup)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -1405,22 +1864,32 @@ async function exportAppData() {
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showBackupStatus('Backup scaricato. Conservalo in un posto sicuro.');
+        showBackupStatus(`Backup completo scaricato il ${new Date().toLocaleString('it-IT')}. Conservalo in un posto sicuro.`);
     } catch (error) {
         showBackupStatus(error.message || 'Impossibile creare il backup.');
     }
 }
 
 function isValidAppBackup(backup) {
-    return backup
+    const hasValidLocalStorage = backup
         && backup.format === 'lifehub-backup'
-        && backup.version === 1
+        && (backup.version === 1 || backup.version === 2)
         && Array.isArray(backup.localStorage)
         && backup.localStorage.every(entry =>
             Array.isArray(entry)
             && entry.length === 2
             && typeof entry[0] === 'string'
             && typeof entry[1] === 'string'
+        );
+    if (!hasValidLocalStorage) return false;
+    if (backup.version === 1) return true;
+
+    return Array.isArray(backup.backgroundPreferences)
+        && backup.backgroundPreferences.every(entry =>
+            Array.isArray(entry)
+            && entry.length === 2
+            && typeof entry[0] === 'string'
+            && (typeof entry[1] === 'string' || (typeof entry[1] === 'number' && Number.isFinite(entry[1])))
         );
 }
 
@@ -1430,25 +1899,33 @@ async function importAppData(event) {
     if (!file) return;
 
     let previousStorage = null;
+    let previousPreferences = null;
     let restoreStorageOnFailure = false;
+    let restorePreferencesOnFailure = false;
     try {
         const backup = JSON.parse(await file.text());
         if (!isValidAppBackup(backup)) {
             throw new Error('Il file selezionato non è un backup LifeHub valido.');
         }
-        if (!window.confirm('Il ripristino sostituirà tutti i dati attualmente salvati in questa app. Vuoi continuare?')) return;
+        if (!window.confirm('Il ripristino sostituirà i dati contenuti nel backup. Vuoi continuare?')) return;
 
         previousStorage = Object.keys(localStorage).map(key => [key, localStorage.getItem(key)]);
+        if (backup.version === 2) previousPreferences = await readHomeBackgroundPreferences();
         localStorage.clear();
         restoreStorageOnFailure = true;
         backup.localStorage.forEach(([key, value]) => localStorage.setItem(key, value));
+        if (backup.version === 2) {
+            await writeHomeBackgroundPreferences(backup.backgroundPreferences);
+            restorePreferencesOnFailure = true;
+        }
 
-        showBackupStatus('Backup ripristinato. Ricarica l’app per visualizzare tutti i dati.');
+        showBackupStatus('Backup ripristinato. Ricarica l’app per applicare tutti i dati e le impostazioni.');
     } catch (error) {
         if (restoreStorageOnFailure) {
             try {
                 localStorage.clear();
                 previousStorage.forEach(([key, value]) => localStorage.setItem(key, value));
+                if (restorePreferencesOnFailure) await writeHomeBackgroundPreferences(previousPreferences || []);
             } catch (restoreError) {
                 showBackupStatus(`Ripristino non riuscito (${error.message || 'errore sconosciuto'}); non è stato possibile recuperare tutti i dati precedenti (${restoreError.message || 'errore sconosciuto'}).`);
                 return;
@@ -1464,7 +1941,35 @@ function getHomeTasksStorageKey() {
     return `lifehub_home_tasks_${getLocalDateKey()}`;
 }
 
+function cleanOldHomeTasks() {
+    const prefix = 'lifehub_home_tasks_';
+    const today = getLocalDateKey();
+    const keysToRemove = [];
+
+    for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        if (!key || !key.startsWith(prefix)) continue;
+
+        const dateKey = key.slice(prefix.length);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dateKey) && dateKey < today) {
+            keysToRemove.push(key);
+        }
+    }
+
+    keysToRemove.forEach(key => localStorage.removeItem(key));
+}
+
 function loadHomeTasks() {
+    try {
+        cleanOldHomeTasks();
+    } catch (error) {
+        const status = document.getElementById('home-task-status');
+        if (status) {
+            status.innerText = 'Impossibile eliminare gli obiettivi dei giorni precedenti.';
+            status.classList.remove('hidden');
+        }
+    }
+
     try {
         const tasks = JSON.parse(localStorage.getItem(getHomeTasksStorageKey()) || '[]');
         return Array.isArray(tasks) ? tasks : [];
@@ -1503,13 +2008,13 @@ function renderHomeTasks() {
     if (progressBar) progressBar.setAttribute('aria-valuenow', String(percent));
 
     if (tasks.length === 0) {
-        listEl.innerHTML = '<p class="py-1 text-xs text-[#9c8a80]">Tutto tranquillo per ora 🌿</p>';
+        listEl.innerHTML = '<p class="py-1 text-xs text-[#9c8a80]">Tutto tranquillo per ora ☕❄️</p>';
         return;
     }
 
     listEl.innerHTML = tasks.map(task => `
         <div class="cozy-row flex items-center gap-2 px-2.5 py-1.5">
-            <input id="home-task-${task.id}" type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleHomeTask('${task.id}', this.checked)" class="h-4 w-4 shrink-0 accent-[#b5c99a]">
+            <input id="home-task-${task.id}" type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleHomeTask('${task.id}', this.checked)" class="h-4 w-4 shrink-0 accent-[#d6e0e7]">
             <label for="home-task-${task.id}" class="min-w-0 flex-1 break-words text-xs ${task.completed ? 'text-[#9c8a80] line-through' : 'text-[#f7f0eb]'}">${escapeRecipeHTML(task.text)}</label>
             <button type="button" onclick="deleteHomeTask('${task.id}')" aria-label="Elimina promemoria ${escapeRecipeHTML(task.text)}" class="shrink-0 px-1 text-[#9c8a80] hover:text-rose-300"><i class="fa-solid fa-xmark"></i></button>
         </div>
@@ -1548,55 +2053,84 @@ function deleteHomeTask(taskId) {
 
 setInterval(updateDateTime, 1000);
 
-// --- LOGICA NOTE GIORNALIERE (31 GG) + ALBUM FOTO PERMANENTI INDIPENDENTI ---
+// --- NOTE GIORNALIERE E ALBUM FOTO PERMANENTI ---
 let activeDiaryDate = new Date().toISOString().split('T')[0];
+let diaryCalendarMonth = new Date();
+let diaryNoteSaveTimeout = null;
+let diaryNoteDirty = false;
 
-function cleanOldDiaryNotes() {
-    const today = new Date();
-    const cutoffDate = new Date();
-    cutoffDate.setDate(today.getDate() - 31);
+function queueDiaryNoteSave() {
+    const textEl = document.getElementById('diary-textarea');
+    if (!textEl) return;
 
-    for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key.startsWith('diary_note_text_')) {
-            const dateStr = key.replace('diary_note_text_', '');
-            const [year, month, day] = dateStr.split('-');
-            const noteDate = new Date(year, month - 1, day);
-
-            if (noteDate < cutoffDate) {
-                localStorage.removeItem(key);
-            }
-        }
+    diaryNoteDirty = true;
+    const status = document.getElementById('diary-note-status');
+    if (status) {
+        status.textContent = 'Modifiche non salvate';
+        status.classList.remove('hidden');
     }
+
+    clearTimeout(diaryNoteSaveTimeout);
+    diaryNoteSaveTimeout = setTimeout(saveDiaryNote, 600);
 }
 
 function saveDiaryNote() {
     const textEl = document.getElementById('diary-textarea');
-    if (!textEl) return;
-    
+    if (!textEl) return false;
+
+    clearTimeout(diaryNoteSaveTimeout);
+    diaryNoteSaveTimeout = null;
     const noteText = textEl.value.trim();
-    if (noteText.length > 0) {
-        localStorage.setItem(`diary_note_text_${activeDiaryDate}`, noteText);
-    } else {
-        localStorage.removeItem(`diary_note_text_${activeDiaryDate}`);
+    const status = document.getElementById('diary-note-status');
+    try {
+        if (noteText.length > 0) {
+            localStorage.setItem(`diary_note_text_${activeDiaryDate}`, noteText);
+        } else {
+            localStorage.removeItem(`diary_note_text_${activeDiaryDate}`);
+        }
+    } catch (error) {
+        if (status) {
+            status.textContent = 'Impossibile salvare la nota. Controlla lo spazio disponibile.';
+            status.classList.remove('hidden');
+        }
+        return false;
     }
-    
+
+    diaryNoteDirty = false;
+    if (status) {
+        status.textContent = 'Nota salvata';
+        status.classList.remove('hidden');
+    }
     renderDiaryTimeline();
+    return true;
+}
+
+function goToTodayInDiaryCalendar() {
+    const todayStr = new Date().toISOString().split('T')[0];
+    const today = new Date();
+    diaryCalendarMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    selectDiaryDate(todayStr);
 }
 
 function selectDiaryDate(dateStr, isFuture = false) {
     if (isFuture) return;
+    if (diaryNoteDirty && !saveDiaryNote()) return;
 
     activeDiaryDate = dateStr;
     const textEl = document.getElementById('diary-textarea');
     const titleEl = document.getElementById('diary-selected-date');
-    
+    const noteStatus = document.getElementById('diary-note-status');
+    if (noteStatus) {
+        noteStatus.textContent = '';
+        noteStatus.classList.add('hidden');
+    }
+
     const [year, month, day] = dateStr.split('-');
     const selectedDateObj = new Date(year, month - 1, day);
     const todayStr = new Date().toISOString().split('T')[0];
-    
+
     const formattedDate = selectedDateObj.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
-    
+
     if (titleEl) {
         if (dateStr === todayStr) {
             titleEl.innerHTML = `<i class="fa-solid fa-heart mr-2 text-[#e2b4bd]"></i> Nota di Oggi (${formattedDate})`;
@@ -1604,12 +2138,16 @@ function selectDiaryDate(dateStr, isFuture = false) {
             titleEl.innerHTML = `<i class="fa-solid fa-calendar-heart mr-2 text-[#e8c2ca]"></i> Nota del ${formattedDate}`;
         }
     }
-    
+
     const savedNoteText = localStorage.getItem(`diary_note_text_${dateStr}`) || '';
     if (textEl) textEl.value = savedNoteText;
 
     renderDiaryTimeline();
 }
+
+window.addEventListener('pagehide', () => {
+    if (diaryNoteDirty) saveDiaryNote();
+});
 
 // --- LOGICA ALBUM FOTO PERMANENTI ---
 function loadAlbumPhotos(category) {
@@ -1821,34 +2359,34 @@ function renderCustomDiaryAlbums() {
         section.className = 'diary-custom-album pt-4 border-t border-[#e2b4bd]/15 space-y-2';
         const titleClass = album.removable ? 'text-[#3D2B1F]' : 'text-[#f7f0eb]';
         const addButtonClass = album.removable
-            ? 'rounded-full border border-[#AEB9B0] bg-[#D5DDD6] px-3 py-1 text-xs font-semibold text-[#3D2B1F]'
+            ? 'rounded-full border border-[#B7B7B9] bg-[#D6D6D8] px-3 py-1 text-xs font-semibold text-[#3D2B1F]'
             : 'bg-[#382d2a] hover:bg-[#453834] text-[#e8c2ca] text-xs font-semibold px-3 py-1 rounded-full border border-[#e2b4bd]/20 transition-all active:scale-95 flex items-center';
         section.innerHTML = `
             <div class="flex justify-between items-center gap-2">
                 <span class="min-w-0 truncate text-[12px] font-cloud font-bold ${titleClass} uppercase tracking-wider">${escapeRecipeHTML(album.name)}</span>
                 <div class="flex shrink-0 items-center gap-2">
-                    <button type="button" onclick="moveDiaryAlbum('${album.id}', -1)" aria-label="Sposta ${escapeRecipeHTML(album.name)} in alto" title="Sposta in alto" ${index === 0 ? 'disabled' : ''} class="rounded-full border border-[#AEB9B0] bg-[#D5DDD6] px-2 py-1 text-xs text-[#3D2B1F] disabled:opacity-40 disabled:cursor-not-allowed">
+                    <button type="button" onclick="moveDiaryAlbum('${album.id}', -1)" aria-label="Sposta ${escapeRecipeHTML(album.name)} in alto" title="Sposta in alto" ${index === 0 ? 'disabled' : ''} class="rounded-full border border-[#B7B7B9] bg-[#D6D6D8] px-2 py-1 text-xs text-[#3D2B1F] disabled:opacity-40 disabled:cursor-not-allowed">
                         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
                     </button>
-                    <button type="button" onclick="moveDiaryAlbum('${album.id}', 1)" aria-label="Sposta ${escapeRecipeHTML(album.name)} in basso" title="Sposta in basso" ${index === orderedAlbums.length - 1 ? 'disabled' : ''} class="rounded-full border border-[#AEB9B0] bg-[#D5DDD6] px-2 py-1 text-xs text-[#3D2B1F] disabled:opacity-40 disabled:cursor-not-allowed">
+                    <button type="button" onclick="moveDiaryAlbum('${album.id}', 1)" aria-label="Sposta ${escapeRecipeHTML(album.name)} in basso" title="Sposta in basso" ${index === orderedAlbums.length - 1 ? 'disabled' : ''} class="rounded-full border border-[#B7B7B9] bg-[#D6D6D8] px-2 py-1 text-xs text-[#3D2B1F] disabled:opacity-40 disabled:cursor-not-allowed">
                         <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
                     </button>
-                    <button type="button" onclick="startDiaryAlbumRename('${album.id}')" aria-label="Rinomina album ${escapeRecipeHTML(album.name)}" title="Rinomina album" class="rounded-full border border-[#AEB9B0] bg-[#D5DDD6] px-2 py-1 text-xs text-[#3D2B1F]">
+                    <button type="button" onclick="startDiaryAlbumRename('${album.id}')" aria-label="Rinomina album ${escapeRecipeHTML(album.name)}" title="Rinomina album" class="rounded-full border border-[#B7B7B9] bg-[#D6D6D8] px-2 py-1 text-xs text-[#3D2B1F]">
                         <i class="fa-solid fa-pen" aria-hidden="true"></i>
                     </button>
                     <input type="file" id="${inputId}" accept="image/*" multiple onchange="handlePhotoUpload(event, '${album.category}')" class="hidden">
                     <button type="button" onclick="document.getElementById('${inputId}').click()" class="${addButtonClass}">
                         <i class="fa-solid fa-plus mr-1.5 text-[10px]"></i> Aggiungi Foto
                     </button>
-                    ${album.removable ? `<button type="button" onclick="removeDiaryAlbum('${album.customId}')" aria-label="Elimina album ${escapeRecipeHTML(album.name)}" title="Elimina album" class="rounded-full border border-[#AEB9B0] bg-[#D5DDD6] px-2 py-1 text-xs text-[#3D2B1F]">
+                    ${album.removable ? `<button type="button" onclick="removeDiaryAlbum('${album.customId}')" aria-label="Elimina album ${escapeRecipeHTML(album.name)}" title="Elimina album" class="rounded-full border border-[#B7B7B9] bg-[#D6D6D8] px-2 py-1 text-xs text-[#3D2B1F]">
                         <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
                     </button>` : ''}
                 </div>
             </div>
             <form id="diary-rename-form-${album.id}" onsubmit="saveDiaryAlbumName(event, '${album.id}')" class="hidden flex items-center gap-2">
                 <input id="diary-rename-input-${album.id}" type="text" maxlength="40" required value="${escapeRecipeHTML(album.name)}" aria-label="Nuovo nome per ${escapeRecipeHTML(album.name)}" class="cozy-input min-w-0 flex-1 rounded-xl px-3 py-2 text-xs text-[#3D2B1F] focus:outline-none">
-                <button type="submit" class="rounded-full border border-[#AEB9B0] bg-[#D5DDD6] px-3 py-1.5 text-xs font-semibold text-[#3D2B1F]">Salva</button>
-                <button type="button" onclick="cancelDiaryAlbumRename('${album.id}')" class="rounded-full border border-[#AEB9B0] px-3 py-1.5 text-xs font-semibold text-[#3D2B1F]">Annulla</button>
+                <button type="submit" class="rounded-full border border-[#B7B7B9] bg-[#D6D6D8] px-3 py-1.5 text-xs font-semibold text-[#3D2B1F]">Salva</button>
+                <button type="button" onclick="cancelDiaryAlbumRename('${album.id}')" class="rounded-full border border-[#B7B7B9] px-3 py-1.5 text-xs font-semibold text-[#3D2B1F]">Annulla</button>
             </form>
             <div id="${galleryId}" class="flex items-center space-x-3 overflow-x-auto no-scrollbar py-1 px-0.5 scroll-smooth"></div>
         `;
@@ -1899,12 +2437,12 @@ function renderGymCalendar() {
         const isChecked = checkedDays.includes(dayNumber);
         const isToday = dayNumber === today.getDate() && month === today.getMonth() && year === today.getFullYear();
         const todayClass = isToday ? 'ring-2 ring-[#e0a98b]/70' : '';
-        const checkedClass = isChecked ? 'bg-[#b5c99a]/25 border-[#b5c99a]/60' : 'bg-[#2b2321]/55 border-[#e2b4bd]/10';
+        const checkedClass = isChecked ? 'bg-[#d6e0e7]/25 border-[#d6e0e7]/60' : 'bg-[#2b2321]/55 border-[#e2b4bd]/10';
 
         calendarGrid.innerHTML += `
             <label class="gym-day-cell min-h-[58px] rounded-2xl border ${checkedClass} ${todayClass} flex flex-col items-center justify-center gap-1 cursor-pointer transition-all active:scale-95">
-                <span class="text-[10px] ${isChecked ? 'text-[#b5c99a]' : 'text-[#c7b3a6]'}">${dayNumber}</span>
-                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleGymDay(${dayNumber}, this.checked)" class="w-4 h-4 accent-[#b5c99a] cursor-pointer">
+                <span class="text-[10px] ${isChecked ? 'text-[#d6e0e7]' : 'text-[#c7b3a6]'}">${dayNumber}</span>
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleGymDay(${dayNumber}, this.checked)" class="w-4 h-4 accent-[#d6e0e7] cursor-pointer">
             </label>
         `;
     }
@@ -1938,7 +2476,7 @@ function renderSingleGallery(containerId, photosArray, category) {
 
     galleryEl.innerHTML = '';
     if (photosArray.length === 0) {
-        galleryEl.innerHTML = `<span class="text-[11px] text-[#9c8a80] italic py-1">Nessuna foto salvata in questo album. 🌫️</span>`;
+        galleryEl.innerHTML = `<span class="text-[11px] text-[#9c8a80] italic py-1">Nessuna foto salvata in questo album. ❄️</span>`;
         return;
     }
 
@@ -2001,10 +2539,98 @@ function renderDiaryTimeline() {
         `;
     }
 
-    setTimeout(centerDiaryToday, 50);
+    renderDiaryCalendar();
+    if (!timelineEl.classList.contains('hidden')) {
+        setTimeout(centerDiarySelectedDate, 50);
+    }
 }
 
-function centerDiaryToday() {
+function toggleDiaryCalendar() {
+    const calendarEl = document.getElementById('diary-calendar');
+    const timelineEl = document.getElementById('diary-timeline');
+    const toggleButton = document.getElementById('diary-calendar-toggle');
+    if (!calendarEl || !timelineEl || !toggleButton) return;
+
+    const showCalendar = calendarEl.classList.contains('hidden');
+    if (showCalendar) {
+        const [year, month] = activeDiaryDate.split('-').map(Number);
+        diaryCalendarMonth = new Date(year, month - 1, 1);
+        renderDiaryCalendar();
+        calendarEl.classList.remove('hidden');
+        timelineEl.classList.add('hidden');
+        toggleButton.innerHTML = '<i class="fa-solid fa-list mr-1" aria-hidden="true"></i> Giorni recenti';
+        toggleButton.setAttribute('aria-label', 'Mostra i giorni recenti');
+        toggleButton.setAttribute('aria-expanded', 'true');
+    } else {
+        calendarEl.classList.add('hidden');
+        timelineEl.classList.remove('hidden');
+        toggleButton.innerHTML = '<i class="fa-solid fa-calendar-days mr-1" aria-hidden="true"></i> Calendario';
+        toggleButton.setAttribute('aria-label', 'Apri il calendario');
+        toggleButton.setAttribute('aria-expanded', 'false');
+        setTimeout(centerDiarySelectedDate, 50);
+    }
+}
+
+function changeDiaryCalendarMonth(offset) {
+    const nextMonth = new Date(diaryCalendarMonth.getFullYear(), diaryCalendarMonth.getMonth() + offset, 1);
+    const today = new Date();
+    const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    if (nextMonth > currentMonth) return;
+
+    diaryCalendarMonth = nextMonth;
+    renderDiaryCalendar();
+}
+
+function renderDiaryCalendar() {
+    const monthEl = document.getElementById('diary-calendar-month');
+    const gridEl = document.getElementById('diary-calendar-grid');
+    const nextButton = document.getElementById('diary-calendar-next');
+    if (!monthEl || !gridEl) return;
+
+    const year = diaryCalendarMonth.getFullYear();
+    const month = diaryCalendarMonth.getMonth();
+    const todayStr = new Date().toISOString().split('T')[0];
+    const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const weekdays = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+
+    monthEl.textContent = diaryCalendarMonth.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+    if (nextButton) {
+        const currentMonth = new Date();
+        nextButton.disabled = new Date(year, month + 1, 1) > new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+    }
+
+    let calendarMarkup = weekdays.map(day => `
+        <span role="columnheader" class="py-1 text-[10px] font-semibold uppercase text-[#c4b5ad]">${day}</span>
+    `).join('');
+    calendarMarkup += '<span aria-hidden="true"></span>'.repeat(firstWeekday);
+
+    for (let day = 1; day <= daysInMonth; day += 1) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const date = new Date(year, month, day);
+        const isFuture = dateStr > todayStr;
+        const isToday = dateStr === todayStr;
+        const isActive = dateStr === activeDiaryDate;
+        const hasNote = localStorage.getItem(`diary_note_text_${dateStr}`) !== null;
+        const dayLabel = date.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        const stateClasses = [
+            isActive ? 'is-active' : '',
+            isToday ? 'is-today' : '',
+            isFuture ? 'is-future' : ''
+        ].filter(Boolean).join(' ');
+
+        calendarMarkup += `
+            <button type="button" role="gridcell" ${isFuture ? 'disabled' : `onclick="selectDiaryDate('${dateStr}')"`} aria-label="${dayLabel}${hasNote ? ', nota presente' : ''}" class="diary-calendar-day ${stateClasses} relative flex min-h-10 items-center justify-center rounded-xl border text-xs font-semibold transition-colors">
+                ${day}
+                ${hasNote ? '<span aria-hidden="true" class="diary-calendar-note absolute bottom-1 h-1 w-1 rounded-full"></span>' : ''}
+            </button>
+        `;
+    }
+
+    gridEl.innerHTML = calendarMarkup;
+}
+
+function centerDiarySelectedDate() {
     const activeEl = document.getElementById(`diary-day-${activeDiaryDate}`);
     const timelineEl = document.getElementById('diary-timeline');
     if (activeEl && timelineEl) {
@@ -2361,7 +2987,7 @@ function renderShoppingList() {
     container.innerHTML = '';
 
     if (list.length === 0) {
-        container.innerHTML = `<span class="text-[11px] text-[#9c8a80] italic py-3 block text-center">La lista della spesa è vuota. 🍄🌿</span>`;
+        container.innerHTML = `<span class="text-[11px] text-[#9c8a80] italic py-3 block text-center">La lista della spesa è vuota. ☕❄️</span>`;
         return;
     }
 
@@ -2496,10 +3122,10 @@ function updateExamStatus(selectEl, examId) {
     const statusClasses = ['exam-status-todo', 'exam-status-done', 'exam-status-in-progress', 'exam-status-failed'];
     const legacyColorClasses = [
         'bg-[#1c1817]/50', 'border-[#e2b4bd]/10',
-        'bg-[#b5c99a]/20', 'border-[#b5c99a]/40',
+        'bg-[#d6e0e7]/20', 'border-[#d6e0e7]/40',
         'bg-[#f3d5b5]/20', 'border-[#f3d5b5]/40',
         'bg-[#e2b4bd]/20', 'border-[#e2b4bd]/40',
-        'bg-[#b5c99a]/45', 'border-[#b5c99a]/70',
+        'bg-[#d6e0e7]/45', 'border-[#d6e0e7]/70',
         'bg-[#f2e3a0]/45', 'border-[#d7c46c]/70',
         'bg-[#e8b4b4]/45', 'border-[#d28c8c]/70'
     ];
@@ -2568,8 +3194,8 @@ function initExams() {
                     <div class="exam-controls flex items-center space-x-2 shrink-0">
                         <select id="status-${exam.id}" onchange="updateExamStatus(this, '${exam.id}')" class="bg-[#2b2321] text-[#f7f0eb] text-[11px] rounded-xl px-2 py-1 border border-[#e2b4bd]/20 focus:outline-none focus:border-[#e8c2ca]">
                             <option value="da_fare" ${saved.status === 'da_fare' ? 'selected' : ''}>Da Fare</option>
-                            <option value="preparando" ${saved.status === 'preparando' ? 'selected' : ''}>In Corso 🌱</option>
-                            <option value="superato" ${saved.status === 'superato' ? 'selected' : ''}>Passato 🌲</option>
+                            <option value="preparando" ${saved.status === 'preparando' ? 'selected' : ''}>In Corso ❄️</option>
+                            <option value="superato" ${saved.status === 'superato' ? 'selected' : ''}>Passato ✨</option>
                         </select>
                         <div class="exam-grade flex items-center space-x-1 bg-[#2b2321]/80 px-2 py-1 rounded-xl border border-[#e2b4bd]/20">
                             <input id="grade-${exam.id}" type="text" value="${saved.grade}" oninput="saveExamData('${exam.id}')" placeholder="--" class="w-7 text-center bg-transparent text-xs font-bold text-[#e8c2ca] focus:outline-none" maxlength="3">
@@ -2715,7 +3341,7 @@ function renderRecipeCard(category, recipe) {
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <button type="submit" class="bg-[#b5c99a] text-[#1c1817] text-xs font-bold px-4 py-2 rounded-xl active:scale-95">Salva modifiche</button>
+                    <button type="submit" class="bg-[#d6e0e7] text-[#1c1817] text-xs font-bold px-4 py-2 rounded-xl active:scale-95">Salva modifiche</button>
                     <button type="button" onclick="cancelRecipeEdit()" class="bg-[#382d2a] text-[#e8c2ca] text-xs font-semibold px-4 py-2 rounded-xl active:scale-95">Annulla</button>
                 </div>
             </form>
@@ -2963,17 +3589,20 @@ async function addRecipe(event, categoryId) {
 }
 
 // GESTIONE CAMBIO TAB
+let sectionSwitchGeneration = 0;
+
 function switchTab(tabName) {
     closeWorkoutZoom();
     if (tabName === 'allenamento') tabName = 'gym';
     const homeBg = document.getElementById('home-bg');
+    const navigationTabName = ['gym', 'peso', 'alimentazione', 'ricette'].includes(tabName) ? 'altro' : tabName;
     
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('text-[#e8c2ca]');
         btn.classList.add('text-[#9c8a80]');
     });
     
-    const activeTab = document.getElementById(`tab-${tabName}`);
+    const activeTab = document.getElementById(`tab-${navigationTabName}`);
     if (activeTab) {
         activeTab.classList.remove('text-[#9c8a80]');
         activeTab.classList.add('text-[#e8c2ca]');
@@ -2983,30 +3612,48 @@ function switchTab(tabName) {
     const targetSection = document.getElementById(`sec-${tabName}`);
 
     if (currentActiveSec === targetSection) return;
+    const switchGeneration = ++sectionSwitchGeneration;
 
     if (currentActiveSec) {
         currentActiveSec.classList.remove('active-section');
         setTimeout(() => {
-            currentActiveSec.classList.add('hidden');
-            showNewSection(targetSection, tabName, homeBg);
+            if (sectionSwitchGeneration !== switchGeneration) return;
+            document.querySelectorAll('main > section.tab-section').forEach(section => {
+                if (section !== targetSection) {
+                    section.classList.remove('active-section');
+                    section.classList.add('hidden');
+                }
+            });
+            showNewSection(targetSection, tabName, homeBg, switchGeneration);
         }, 180);
     } else {
-        showNewSection(targetSection, tabName, homeBg);
+        document.querySelectorAll('main > section.tab-section').forEach(section => {
+            if (section !== targetSection) {
+                section.classList.remove('active-section');
+                section.classList.add('hidden');
+            }
+        });
+        showNewSection(targetSection, tabName, homeBg, switchGeneration);
     }
 }
 
-function showNewSection(targetSection, tabName, homeBg) {
+function showNewSection(targetSection, tabName, homeBg, switchGeneration) {
     const appContent = document.getElementById('app-content');
     if (appContent) appContent.classList.toggle('home-dashboard-active', tabName === 'home');
     if (appContent) appContent.classList.toggle('non-home-dashboard-active', tabName !== 'home');
     document.body.classList.toggle('non-home-dashboard-active', tabName !== 'home');
     document.getElementById('home-background-controls')?.classList.toggle('hidden', tabName !== 'home');
-    if (tabName !== 'home') showHomeBackgroundStatus('');
+    if (tabName !== 'home') {
+        showHomeBackgroundStatus('');
+        setHomeBackgroundPreviewExpanded(false);
+    }
 
     if (targetSection) {
         targetSection.classList.remove('hidden');
         setTimeout(() => {
-            targetSection.classList.add('active-section');
+            if (sectionSwitchGeneration === switchGeneration) {
+                targetSection.classList.add('active-section');
+            }
         }, 20);
     }
 
@@ -3024,7 +3671,6 @@ function showNewSection(targetSection, tabName, homeBg) {
         initWorkoutPlanner();
     } else {
         if(tabName === 'diario') {
-            cleanOldDiaryNotes();
             selectDiaryDate(activeDiaryDate);
             renderPhotoGalleries();
         }
@@ -3060,9 +3706,20 @@ document.addEventListener('DOMContentLoaded', () => {
             setHomeImageZoom(1);
         }
     });
+    document.addEventListener('click', event => {
+        const controls = document.getElementById('home-background-controls');
+        const button = document.getElementById('home-background-button');
+        const settings = document.getElementById('home-background-settings');
+        if (!controls || !button || !settings || !(event.target instanceof Node) || controls.contains(event.target)) return;
+        hideHomeAccentPresetEditors();
+        setHomeBackgroundPreviewExpanded(false);
+        button.setAttribute('aria-expanded', 'false');
+        settings.classList.add('hidden');
+    });
     initTrashDates();
     initExams();
     initUniversitySchedule();
+    initHomeBackgroundPositionPreview();
     loadHomeBackground();
     renderGymCalendar();
     initWeather();
